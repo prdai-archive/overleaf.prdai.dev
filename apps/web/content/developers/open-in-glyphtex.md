@@ -14,7 +14,7 @@ faq:
 ---
 
 :::takeaways
-- Link or POST to `https://glyphtex.nexonauts.com/open` with a snippet, a `.tex` URL or a `.zip` URL.
+- Link or POST to `https://overleaf.prdai.dev/open` with a snippet, a `.tex` URL or a `.zip` URL.
 - The visitor sees what is being opened and confirms before anything is copied into their browser.
 - Compiling happens on their device. There is no hosted compile API, key or quota.
 :::
@@ -24,7 +24,7 @@ faq:
 For short documents, URL-encode the source into `encoded_snip`:
 
 ```html
-<a href="https://glyphtex.nexonauts.com/open?encoded_snip=%5Cdocumentclass%7Barticle%7D%0A%5Cbegin%7Bdocument%7D%0AHello%0A%5Cend%7Bdocument%7D&snip_name=Hello">
+<a href="https://overleaf.prdai.dev/open?encoded_snip=%5Cdocumentclass%7Barticle%7D%0A%5Cbegin%7Bdocument%7D%0AHello%0A%5Cend%7Bdocument%7D&snip_name=Hello">
   Open in GlyphTeX
 </a>
 ```
@@ -34,7 +34,7 @@ For short documents, URL-encode the source into `encoded_snip`:
 Browsers cap URL length, so send long sources as a form:
 
 ```html
-<form action="https://glyphtex.nexonauts.com/open" method="post" target="_blank">
+<form action="https://overleaf.prdai.dev/open" method="post" target="_blank">
   <input type="hidden" name="snip" value="\documentclass{article}\begin{document}Hello\end{document}">
   <input type="hidden" name="snip_name" value="Hello">
   <button type="submit">Open in GlyphTeX</button>
@@ -44,8 +44,8 @@ Browsers cap URL length, so send long sources as a form:
 ## Open a file or project from a URL
 
 ```html
-<a href="https://glyphtex.nexonauts.com/open?snip_uri=https%3A%2F%2Fexample.org%2Fpaper.tex">Open the paper</a>
-<a href="https://glyphtex.nexonauts.com/open?zip_uri=https%3A%2F%2Fexample.org%2Fproject.zip&main_document=main.tex">Open the project</a>
+<a href="https://overleaf.prdai.dev/open?snip_uri=https%3A%2F%2Fexample.org%2Fpaper.tex">Open the paper</a>
+<a href="https://overleaf.prdai.dev/open?zip_uri=https%3A%2F%2Fexample.org%2Fproject.zip&main_document=main.tex">Open the project</a>
 ```
 
 The visitor's browser downloads the file, so your host must be public HTTPS and send `Access-Control-Allow-Origin: *`.

@@ -8,20 +8,13 @@
 		"binding": "ASSETS",
 		"directory": ".svelte-kit/cloudflare"
 	},
-	"vars": {
-		"PUBLIC_GA_ID": "G-X1BF4S5L5L",
-		// Read at request time. Unset hides sign-in and every other account feature.
-		"PUBLIC_GLYPHTEX_SERVER_URL": "https://glyphtex-api.nexonauts.com"
-	},
-	// Requires `nexonauts.com` to be a zone on the same account as
-	// CLOUDFLARE_ACCOUNT_ID; wrangler then provisions the DNS record and cert.
+	// PUBLIC_GA_ID and PUBLIC_GLYPHTEX_SERVER_URL are unset: no third-party analytics,
+	// and account/cloud features stay hidden on this deployment.
+	// Requires `prdai.dev` to be a zone on the same account as CLOUDFLARE_ACCOUNT_ID;
+	// wrangler then provisions the DNS record and cert.
 	"routes": [
 		{
-			"pattern": "glyphx.nexonauts.com",
-			"custom_domain": true
-		},
-		{
-			"pattern": "glyphtex.nexonauts.com",
+			"pattern": "overleaf.prdai.dev",
 			"custom_domain": true
 		}
 	]

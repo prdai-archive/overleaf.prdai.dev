@@ -1,4 +1,4 @@
-export const SITE_URL = "https://glyphtex.nexonauts.com";
+export const SITE_URL = "https://overleaf.prdai.dev";
 export const SITE_NAME = "GlyphTeX";
 export const SITE_TAGLINE = "A local-first LaTeX editor for academic writing";
 

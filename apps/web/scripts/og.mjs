@@ -16,7 +16,7 @@ import { packagesIn } from "../src/lib/templates/packages.ts";
 import { templatePath } from "../src/lib/templates/slug.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const SITE = "glyphtex.nexonauts.com";
+const SITE = "overleaf.prdai.dev";
 
 // Static pages: the heading mirrors each page's hero, the tail is set in muted ink.
 // The home card is baby-ui OG Soft Focus, prerendered from routes/og/home.png instead.
