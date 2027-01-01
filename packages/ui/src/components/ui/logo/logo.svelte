@@ -23,6 +23,8 @@
 		tone = 'mono',
 		href,
 		viewTransitionName,
+		name = 'GlyphTeX',
+		markSrc,
 		class: className = '',
 		svgProps = {}
 	}: {
@@ -34,6 +36,8 @@
 		href?: string;
 		/** Opt-in `view-transition-name` so the logo can stay pinned across pages. */
 		viewTransitionName?: string;
+		name?: string;
+		markSrc?: string;
 		class?: string;
 		/** Escape hatch: `{ color }` forces an arbitrary glyph fill (overrides tone). */
 		svgProps?: Record<string, string>;
@@ -91,9 +95,11 @@
 	{href}
 	class={cn('inline-flex shrink-0 items-center gap-2', className)}
 	style:view-transition-name={viewTransitionName}
-	aria-label="GlyphTeX"
+	aria-label={name}
 >
-	{#if badge}
+	{#if markSrc}
+		<img src={markSrc} width={px} height={px} alt="" class="shrink-0" />
+	{:else if badge}
 		<span
 			class="bg-action text-action-foreground grid shrink-0 place-items-center rounded-[28%]"
 			style:width={`${px}px`}
@@ -113,7 +119,7 @@
 
 	{#if text}
 		<span class={cn('font-display font-semibold leading-none tracking-tight', textCls)}
-			>GlyphTeX</span
+			>{name}</span
 		>
 	{/if}
 </svelte:element>

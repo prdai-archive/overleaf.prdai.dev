@@ -3,7 +3,7 @@
 	import { resolve } from "$app/paths";
 	import { page } from "$app/state";
 	import { Button } from "@glyphtex/ui/button";
-	import { Logo } from "@glyphtex/ui/logo";
+	import SiteLogo from "$lib/SiteLogo.svelte";
 	import { Skeleton } from "@glyphtex/ui/skeleton";
 	import { onMount } from "svelte";
 
@@ -33,7 +33,7 @@
 </script>
 
 <main id="main" class="bg-canvas flex min-h-dvh flex-col items-center justify-center gap-4 px-4">
-	<Logo size={28} />
+	<SiteLogo size={28} />
 	{#if error}
 		<p class="text-foreground text-sm font-medium">Can't open this project</p>
 		<p class="text-muted-foreground max-w-sm text-center text-sm">{error}</p>

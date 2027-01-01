@@ -198,11 +198,8 @@ const escapeHtml = (s) =>
 	s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const clamp = (s, n) => (s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s);
 
-const logo = readFileSync(join(root, "src/app.html"), "utf8").match(/d="(M149[^"]+)"/)?.[1];
-if (!logo) throw new Error("og: G mark path not found in src/app.html");
-const mark = `data:image/svg+xml;utf8,${encodeURIComponent(
-	`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 312 360"><path fill="#ffffff" d="${logo}"/></svg>`
-)}`;
+const logo = readFileSync(join(root, "static/leaf.svg"), "utf8");
+const mark = `data:image/svg+xml;utf8,${encodeURIComponent(logo)}`;
 
 // Hex mirrors the light tokens in packages/ui/src/app.css; an image has no CSS variables.
 const C = {
@@ -219,11 +216,8 @@ function card({ eyebrow, title, tail, description }) {
 	return `<div style="display:flex;width:100%;height:100%;padding:48px;background:${C.canvas};font-family:Geist">
 	<div style="display:flex;flex:1;flex-direction:column;justify-content:space-between;padding:56px 64px;background:${C.card};border-radius:32px;border:1px solid rgba(13,13,14,0.06)">
 		<div style="display:flex;align-items:center">
-			<div style="display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:14px;background:${C.ink}">
-				<img src="${mark}" width="26" height="30" />
-			</div>
-			<span style="margin-left:16px;font-size:30px;font-weight:500;color:${C.ink}">GlyphTeX</span>
-			<span style="margin-left:auto;font-family:JetBrains Mono;font-size:22px;color:${C.muted}">${SITE}</span>
+			<img src="${mark}" width="52" height="52" />
+			<span style="margin-left:16px;font-size:30px;font-weight:500;color:${C.ink}">${SITE}</span>
 		</div>
 		<div style="display:flex;flex-direction:column">
 			<div style="font-family:Geist Pixel;font-size:${size}px;line-height:1.05;color:${C.ink}">${heading}</div>

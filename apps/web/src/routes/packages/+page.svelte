@@ -75,12 +75,12 @@
 
 	const faqs = $derived([
 		{
-			q: "Which LaTeX packages does GlyphTeX support?",
-			a: `${data.supportedCount} packages and classes compile offline in GlyphTeX, including amsmath, graphicx, hyperref, tikz, biblatex and beamer. The common ones are built in, and package sets add more.`
+			q: "Which LaTeX packages does overleaf.prdai.dev support?",
+			a: `${data.supportedCount} packages and classes compile offline in overleaf.prdai.dev, including amsmath, graphicx, hyperref, tikz, biblatex and beamer. The common ones are built in, and package sets add more.`
 		},
 		{
-			q: "What happens if my document uses a package GlyphTeX does not have?",
-			a: `If an optional package set has it, GlyphTeX offers to add that set. If none does, it tells you and lets you request it on GitHub; the aim is to add requested packages within ${REQUEST_ETA}.`
+			q: "What happens if my document uses a package overleaf.prdai.dev does not have?",
+			a: `If an optional package set has it, overleaf.prdai.dev offers to add that set. If none does, it tells you and lets you request it on GitHub; the aim is to add requested packages within ${REQUEST_ETA}.`
 		}
 	]);
 
@@ -97,8 +97,8 @@
 </script>
 
 <Seo
-	title="LaTeX packages that compile offline · GlyphTeX"
-	description="Every LaTeX package and class GlyphTeX compiles in the browser, what each one adds, and how to request one that is missing. Nothing to install."
+	title="LaTeX packages that compile offline · overleaf.prdai.dev"
+	description="Every LaTeX package and class overleaf.prdai.dev compiles in the browser, what each one adds, and how to request one that is missing. Nothing to install."
 	canonical="/packages"
 	{jsonld}
 />
@@ -121,7 +121,7 @@
 		<PageHero
 			badge="{data.supportedCount} packages and classes"
 			title="LaTeX packages"
-			accent="that compile in GlyphTeX."
+			accent="that compile in overleaf.prdai.dev."
 			lede="Everything here compiles in your browser with nothing to install. The common packages are built in, and package sets add more. Missing one? Ask for it: requests usually ship in {REQUEST_ETA}."
 		>
 			{#snippet actions()}
@@ -229,7 +229,7 @@
 				role="status"
 			>
 				<p class="text-sm text-pretty text-foreground">
-					<span class="font-mono">{exactMissing}</span> is not in GlyphTeX yet.
+					<span class="font-mono">{exactMissing}</span> is not supported yet.
 					<span class="text-muted-foreground">Requests usually ship in {REQUEST_ETA}.</span>
 				</p>
 				{@render requestButton("dark", "packages_search", exactMissing)}

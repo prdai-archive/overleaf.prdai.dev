@@ -23,6 +23,7 @@
 		IconSearch
 	} from "@tabler/icons-svelte";
 
+	import { brandFor } from "../brand";
 	import PdfView from "../pdf-view.svelte";
 	import { shortcutLabel } from "../shortcuts";
 	import type { WorkbenchController } from "./controller.svelte";
@@ -35,6 +36,7 @@
 	let { ctrl }: { ctrl: WorkbenchController } = $props();
 	const compile = $derived(ctrl.compile);
 	const layout = $derived(ctrl.layout);
+	const brand = $derived(brandFor(ctrl.platform));
 
 	const pages = $derived(compile.pdfNumPages || 0);
 
@@ -215,7 +217,14 @@
 					>
 						<!-- No badge: at watermark size the filled square reads as a black
                  block, not a mark. -->
-						<Logo text={false} badge={false} size={56} class="text-muted-foreground opacity-40" />
+						<Logo
+							text={false}
+							badge={false}
+							size={56}
+							name={brand.name}
+							markSrc={brand.mark}
+							class="text-muted-foreground opacity-40"
+						/>
 						{#if compile.compileStatus === 'compiling'}
 							<div class="text-muted-foreground flex items-center gap-2.5 text-sm">
 								<Spinner class="size-4" />
@@ -226,7 +235,7 @@
 								<p class="text-foreground text-sm font-medium">Nothing to preview yet</p>
 								<p class="text-muted-foreground max-w-[18rem] text-xs leading-relaxed">
 									{settings.autoCompile
-										? 'Start typing: GlyphTeX renders live, entirely on your device.'
+										? `Start typing: ${brand.name} renders live, entirely on your device.`
 										: `Press Compile (${shortcutLabel('compile')}) to render: entirely on your device.`}
 								</p>
 							</div>
@@ -234,7 +243,7 @@
 							<div class="flex flex-col items-center gap-1.5">
 								<p class="text-foreground text-sm font-medium">Setting up the compiler</p>
 								<p class="text-muted-foreground max-w-[18rem] text-xs leading-relaxed">
-									GlyphTeX compiles on your device. Finish the one-time setup and your document
+									{brand.name} compiles on your device. Finish the one-time setup and your document
 									renders here.
 								</p>
 							</div>

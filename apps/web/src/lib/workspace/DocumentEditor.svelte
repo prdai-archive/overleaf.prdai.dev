@@ -340,7 +340,7 @@
 				files.map((f) => ({
 					name: f.path,
 					content: f.data
-						? "% Binary file: edited outside GlyphTeX, included as-is.\n"
+						? "% Binary file: edited outside the editor, included as-is.\n"
 						: (f.text ?? "")
 				}))
 			);
@@ -494,7 +494,7 @@
 </script>
 
 <svelte:head>
-	<title>{project ? `${project.name} · GlyphTeX` : 'GlyphTeX'}</title>
+	<title>{project ? `${project.name} · overleaf.prdai.dev` : 'overleaf.prdai.dev'}</title>
 </svelte:head>
 
 {#snippet headerActions()}

@@ -3,6 +3,7 @@ import type { EngineManager } from "../engine-settings.svelte";
 import type { GitProvider } from "../git-panel.svelte";
 import type { PaletteCommand } from "../command-palette.svelte";
 import type { ProjectHost } from "../project";
+import { brandFor } from "../brand";
 import { matchShortcut, shortcutLabel } from "../shortcuts";
 import { settings } from "@glyphtex/ui/settings";
 import { toast } from "@glyphtex/ui/sonner";
@@ -601,7 +602,7 @@ export class WorkbenchController {
 					},
 					{ type: "separator" },
 					{
-						label: "About GlyphTeX",
+						label: `About ${brandFor(this.platform).name}`,
 						run: () => (this.layout.aboutOpen = true)
 					}
 				]

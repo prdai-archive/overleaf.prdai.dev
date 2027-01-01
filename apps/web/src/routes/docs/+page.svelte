@@ -10,7 +10,7 @@
 	let { data }: PageProps = $props();
 
 	const description =
-		"Practical LaTeX documentation: fix compile errors, structure a thesis, manage figures and bibliographies, all compiled locally in GlyphTeX.";
+		"Practical LaTeX documentation: fix compile errors, structure a thesis, manage figures and bibliographies, all compiled locally in overleaf.prdai.dev.";
 	const crumbLd = serialise(
 		breadcrumbLd([
 			{ name: "Home", url: "/" },
@@ -27,7 +27,7 @@
 			.replace(/^-|-$/g, "");
 </script>
 
-<Seo title="GlyphTeX Docs" {description} canonical="/docs" jsonld={[crumbLd]} />
+<Seo title="overleaf.prdai.dev Docs" {description} canonical="/docs" jsonld={[crumbLd]} />
 
 <RailFrame>
 	<RailRow divider={false} label="Documentation">

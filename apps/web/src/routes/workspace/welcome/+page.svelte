@@ -52,7 +52,7 @@
 	const COPY: Record<Step, { title: string; description: string }> = {
 		use: {
 			title: `Welcome${cloudSession.user?.name ? `, ${cloudSession.user.name.split(" ")[0]}` : ""}`,
-			description: "Two questions and you are writing. How will you use GlyphTeX?"
+			description: "Two questions and you are writing. How will you use overleaf.prdai.dev?"
 		},
 		org: {
 			title: "Name your organization",

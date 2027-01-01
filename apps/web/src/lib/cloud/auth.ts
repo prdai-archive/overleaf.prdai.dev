@@ -35,7 +35,7 @@ export async function unwrap<T>(
 	try {
 		result = await call;
 	} catch {
-		throw new Error("Can't reach the GlyphTeX server. Check your connection and try again.");
+		throw new Error("Can't reach the server. Check your connection and try again.");
 	}
 	if (result.error) {
 		throw new Error(result.error.message || `Request failed (${result.error.status ?? "?"}).`);

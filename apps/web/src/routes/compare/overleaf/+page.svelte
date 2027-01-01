@@ -109,15 +109,15 @@
 
 	const faqs = [
 		{
-			q: "Can I move an Overleaf project to GlyphTeX?",
-			a: "Yes. Download the project as a .zip from Overleaf, drop it into GlyphTeX, and compile. The files stay plain .tex and .bib, so you can export them again at any time."
+			q: "Can I move an Overleaf project to overleaf.prdai.dev?",
+			a: "Yes. Download the project as a .zip from Overleaf, drop it into overleaf.prdai.dev, and compile. The files stay plain .tex and .bib, so you can export them again at any time."
 		},
 		{
-			q: "Is GlyphTeX a full replacement for Overleaf?",
+			q: "Is overleaf.prdai.dev a full replacement for Overleaf?",
 			a: "For many papers and theses, yes. Where it differs is listed on this page: package coverage, Biber in the browser, and live editing that needs a server. Check your own project before you commit a deadline to it."
 		},
 		{
-			q: "Is there a free GlyphTeX?",
+			q: "Is there a free overleaf.prdai.dev?",
 			a: "The editor is free and open source, and accounts and sync cost nothing at this stage. The server is optional and self-hostable."
 		},
 		{
@@ -130,7 +130,7 @@
 		serialise(
 			breadcrumbLd([
 				{ name: "Home", url: "/" },
-				{ name: "GlyphTeX vs Overleaf", url: "/compare/overleaf" }
+				{ name: "overleaf.prdai.dev vs Overleaf", url: "/compare/overleaf" }
 			])
 		),
 		...[faqLd(faqs)].filter((ld) => ld !== null).map((ld) => serialise(ld))
@@ -140,8 +140,8 @@
 </script>
 
 <Seo
-	title="GlyphTeX vs Overleaf: an honest comparison"
-	description="Compare GlyphTeX and Overleaf: offline compiling, privacy, collaboration, Git, SSO and self-hosting, including where GlyphTeX is still behind."
+	title="overleaf.prdai.dev vs Overleaf: an honest comparison"
+	description="Compare overleaf.prdai.dev and Overleaf: offline compiling, privacy, collaboration, Git, SSO and self-hosting, including where overleaf.prdai.dev is still behind."
 	canonical="/compare/overleaf"
 	{jsonld}
 />
@@ -168,9 +168,9 @@
 	<RailRow divider={false} label="Comparison">
 		<PageHero
 			badge="compare"
-			title="GlyphTeX or Overleaf,"
+			title="overleaf.prdai.dev or Overleaf,"
 			accent="side by side."
-			lede="Overleaf is mature and does collaboration very well. GlyphTeX keeps your writing on your own machine, and adds sharing and sync only when you ask for them. Here is where each one stands."
+			lede="Overleaf is mature and does collaboration very well. overleaf.prdai.dev keeps your writing on your own machine, and adds sharing and sync only when you ask for them. Here is where each one stands."
 		>
 			{#snippet actions()}
 				<Button
@@ -195,11 +195,11 @@
 	>
 		<div class="overflow-x-auto">
 			<table class="w-full border-collapse text-left text-sm max-sm:block">
-				<caption class="sr-only">GlyphTeX compared with Overleaf</caption>
+				<caption class="sr-only">overleaf.prdai.dev compared with Overleaf</caption>
 				<thead class="max-sm:sr-only">
 					<tr class="border-b border-border font-mono text-xs text-muted-foreground">
 						<th scope="col" class="w-1/4 py-3 pr-4 font-normal">Feature</th>
-						<th scope="col" class="w-[37.5%] py-3 pr-4 font-normal text-accent-ink">GlyphTeX</th>
+						<th scope="col" class="w-[37.5%] py-3 pr-4 font-normal text-accent-ink">overleaf.prdai.dev</th>
 						<th scope="col" class="w-[37.5%] py-3 font-normal">Overleaf</th>
 					</tr>
 				</thead>
@@ -207,7 +207,7 @@
 					{#each rows as r (r.feature)}
 						<tr class="border-b border-dashed border-border align-top max-sm:block max-sm:py-4">
 							<th scope="row" class="py-4 pr-4 font-medium text-foreground max-sm:block max-sm:pt-0 max-sm:pb-2">{r.feature}</th>
-							<td data-label="GlyphTeX" class="py-4 pr-4 max-sm:block max-sm:py-1 max-sm:before:mb-0.5 max-sm:before:block max-sm:before:font-mono max-sm:before:text-xs max-sm:before:text-muted-foreground max-sm:before:content-[attr(data-label)]">{@render mark(r.glyph)}</td>
+							<td data-label="overleaf.prdai.dev" class="py-4 pr-4 max-sm:block max-sm:py-1 max-sm:before:mb-0.5 max-sm:before:block max-sm:before:font-mono max-sm:before:text-xs max-sm:before:text-muted-foreground max-sm:before:content-[attr(data-label)]">{@render mark(r.glyph)}</td>
 							<td data-label="Overleaf" class="py-4 max-sm:block max-sm:py-1 max-sm:before:mb-0.5 max-sm:before:block max-sm:before:font-mono max-sm:before:text-xs max-sm:before:text-muted-foreground max-sm:before:content-[attr(data-label)]">{@render mark(r.overleaf)}</td>
 						</tr>
 					{/each}
@@ -220,7 +220,7 @@
 		id="reasons"
 		number={2}
 		title="why people switch."
-		description="The things GlyphTeX was built around."
+		description="The things overleaf.prdai.dev was built around."
 		section="compare_reasons"
 	>
 		<ul class="grid gap-x-10 sm:grid-cols-2">

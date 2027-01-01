@@ -206,8 +206,8 @@
 </script>
 
 <Seo
-	title="GlyphTeX desktop app"
-	description="The GlyphTeX desktop app for offline LaTeX. The desktop build is an early prototype; for everyday use, the browser workspace is the maintained option."
+	title="Desktop app for offline LaTeX"
+	description="The desktop app for offline LaTeX. The desktop build is an early prototype; for everyday use, the browser workspace is the maintained option."
 	canonical="/download"
 />
 

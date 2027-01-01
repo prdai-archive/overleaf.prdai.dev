@@ -1,6 +1,7 @@
 import type { Context, MiddlewareHandler } from "hono";
 import { createMiddleware } from "hono/factory";
 import type { AppEnv } from "../context.ts";
+import { mcpSession } from "../mcp/token.ts";
 import { AppError, errors } from "../lib/errors.ts";
 import { authorizeProject } from "../rbac/authorize.ts";
 import type { OrgPermission } from "../rbac/org.ts";
@@ -17,7 +18,11 @@ export const requestContext = createMiddleware<AppEnv>(async (c, next) => {
 });
 
 export const session = createMiddleware<AppEnv>(async (c, next) => {
-	const result = await c.var.deps.auth.api.getSession({ headers: c.req.raw.headers });
+	const mcp = c.req.path === "/api/mcp";
+	const result = mcp
+		? await mcpSession(c.var.deps, c.req.raw)
+		: await c.var.deps.auth.api.getSession({ headers: c.req.raw.headers });
+	if (mcp && !result) c.header("www-authenticate", "Bearer");
 	c.set("user", result?.user ?? null);
 	c.set("session", result?.session ?? null);
 	await next();

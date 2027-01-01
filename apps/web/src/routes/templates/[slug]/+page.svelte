@@ -139,7 +139,7 @@
 							width={preview.width}
 							height={preview.height}
 							layout="constrained"
-							alt="First page of the {t.title} template, compiled by GlyphTeX"
+							alt="First page of the {t.title} template, compiled by overleaf.prdai.dev"
 							loading="eager"
 							fetchpriority="high"
 							class="mx-auto block h-auto w-full max-w-md rounded-sm shadow-(--surface-shadow) ring-1 ring-border"
@@ -148,7 +148,7 @@
 					{#snippet footer()}
 						<p class="font-mono text-xs text-muted-foreground">
 							{#if original}
-								Compiled offline by GlyphTeX · public domain, no credit needed
+								Compiled offline by overleaf.prdai.dev · public domain, no credit needed
 							{:else}
 								From the Overleaf gallery ·
 								<a
@@ -208,7 +208,7 @@
 			id="packages"
 			number={2}
 			title="packages it loads."
-			description="Every one ships with the GlyphTeX engine, so the template compiles without installing anything."
+			description="Every one ships with the built-in engine, so the template compiles without installing anything."
 			section="template_packages"
 		>
 			<ul class="flex flex-wrap gap-2" aria-label="LaTeX packages">

@@ -100,12 +100,12 @@
 		"Comments, version history and Git come along once you add a server."
 	];
 
-	const institutionMailto = `${CONTACT_EMAIL}?subject=${encodeURIComponent("GlyphTeX for our department")}`;
+	const institutionMailto = `${CONTACT_EMAIL}?subject=${encodeURIComponent("overleaf.prdai.dev for our department")}`;
 	const resolveAny = resolve as (route: string) => string;
 </script>
 
 <Seo
-	title="Free offline LaTeX editor, an Overleaf alternative · GlyphTeX"
+	title="Free offline LaTeX editor, an Overleaf alternative · overleaf.prdai.dev"
 	description="A free, open source LaTeX editor and Overleaf alternative that compiles in your browser. No account, works offline, and your projects never leave your device."
 	canonical="/"
 	jsonld={[
@@ -177,7 +177,7 @@
 			<Well>
 				<Image
 					src="/img/product-editor.png"
-					alt="The GlyphTeX editor with an IEEE paper's LaTeX source on the left and the compiled PDF on the right"
+					alt="The overleaf.prdai.dev editor with an IEEE paper's LaTeX source on the left and the compiled PDF on the right"
 					width={1440}
 					height={900}
 					layout="fullWidth"

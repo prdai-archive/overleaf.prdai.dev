@@ -92,6 +92,7 @@
 	} from '@tabler/icons-svelte';
 	import type { Snippet } from 'svelte';
 	import AboutDialog from './about-dialog.svelte';
+	import { brandFor } from './brand';
 	import WorkspaceCommand from './workspace-command.svelte';
 	import type { ProjectTemplate } from '../../lib/project-templates';
 	import { TemplateFilter } from '../../lib/project-templates/filter.svelte';
@@ -217,6 +218,7 @@
 	const RECENT_MS = 7 * 24 * 60 * 60 * 1000;
 
 	const scope = $derived(activeScope);
+	const brand = $derived(brandFor(platform));
 	let sort = $state<Sort>('newest');
 	let view = $state<'grid' | 'list'>('grid');
 	let query = $state('');
@@ -442,7 +444,7 @@
 			? [{ label: 'Instance admin', icon: adminIcon, onSelect: () => onnavigate(adminHref) }]
 			: []),
 		...(helpHref ? [{ label: 'Help and docs', icon: helpIcon, onSelect: () => window.open(helpHref, '_blank') }] : []),
-		{ label: 'About GlyphTeX', icon: aboutIcon, onSelect: () => (aboutOpen = true) }
+		{ label: `About ${brand.name}`, icon: aboutIcon, onSelect: () => (aboutOpen = true) }
 	]);
 
 	let paletteOpen = $state(false);
@@ -468,7 +470,7 @@
 					? 'Starter documents for theses, papers, CVs and slides.'
 					: platform === 'web'
 						? hasCloud
-							? 'Documents in this browser and on your GlyphTeX server. All of them compile on this device.'
+							? 'Documents in this browser and on your server. All of them compile on this device.'
 							: 'Documents saved in this browser. They compile on this device.'
 						: 'Projects in folders on this computer. They compile locally.'
 	);
@@ -947,6 +949,7 @@
 
 <WorkspaceCommand
 	bind:open={paletteOpen}
+	brandName={brand.name}
 	{projects}
 	{scopeHrefs}
 	{settingsHref}
@@ -973,7 +976,14 @@
 					href={platform === 'web' ? '/' : '/workspace'}
 					class="hover:bg-foreground/[0.04] focus-visible:ring-ring flex h-9 min-w-0 flex-1 items-center gap-2 rounded-lg px-2 outline-none transition-colors focus-visible:ring-2 group-data-[collapsible=icon]:hidden"
 				>
-					<Logo size={20} badge viewTransitionName="app-logo" class="text-sm font-semibold" />
+					<Logo
+						size={20}
+						badge
+						viewTransitionName="app-logo"
+						name={brand.name}
+						markSrc={brand.mark}
+						class="text-sm font-semibold"
+					/>
 				</a>
 				<Sidebar.Trigger class="size-8 shrink-0" title="Toggle sidebar (Ctrl/⌘ B)" />
 			</div>
@@ -1218,7 +1228,7 @@
 								{/each}
 							</div>
 						{:else if templates.length > 0}
-							<TemplateFilterBar filter={templateFilter} />
+							<TemplateFilterBar filter={templateFilter} brandName={brand.name} />
 							{#if templateFilter.visible.length === 0}
 								<div class="border-border flex flex-col items-center gap-3 rounded-xl border px-6 py-16 text-center">
 									<p class="text-foreground text-sm font-medium">
@@ -1494,7 +1504,7 @@
 					This permanently deletes the project folder and all its files from your disk. This cannot
 					be undone.
 				{:else}
-					This removes the project from GlyphTeX. This cannot be undone.
+					This removes the project. This cannot be undone.
 				{/if}
 			</DialogDescription>
 		</DialogHeader>

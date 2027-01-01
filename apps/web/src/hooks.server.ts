@@ -1,4 +1,4 @@
-import type { Handle } from "@sveltejs/kit";
+import type { Handle, HandleFetch } from "@sveltejs/kit";
 import { SERVER_URL } from "$lib/cloud/config";
 import { readSession, UNCHECKED } from "$lib/server/session";
 
@@ -27,4 +27,17 @@ export const handle: Handle = async ({ event, resolve }) => {
 		? await readSession(SERVER_URL, event.request.headers.get("cookie"), event.fetch)
 		: UNCHECKED;
 	return resolve(event);
+};
+
+export const handleFetch: HandleFetch = ({ event, request, fetch }) => {
+	const api = (
+		event.platform?.env as { API?: { fetch(request: Request): Promise<Response> } } | undefined
+	)?.API;
+	const url = new URL(request.url);
+	if (api && url.origin === event.url.origin && url.pathname.startsWith("/api/")) {
+		const ip = event.request.headers.get("cf-connecting-ip");
+		if (ip) request.headers.set("cf-connecting-ip", ip);
+		return api.fetch(request);
+	}
+	return fetch(request);
 };

@@ -1,3 +1,4 @@
+import { hasAccess } from "./site-access.ts";
 import { disabledBlobs } from "../adapters/blobs/disabled.ts";
 import { cfQueue, cfRateLimiter, kvCache, r2Blobs } from "../adapters/cloudflare/index.ts";
 import type {
@@ -240,7 +241,24 @@ export class ProjectRoom {
 }
 
 export default {
-	fetch: app.fetch,
+	async fetch(
+		request: Request,
+		env: Record<string, unknown>,
+		ctx: Parameters<typeof app.fetch>[2]
+	) {
+		if (
+			env.SITE_GATE === "enabled" &&
+			new URL(request.url).pathname !== "/api/mcp" &&
+			request.method !== "OPTIONS" &&
+			!(typeof env.SITE_KEY === "string" && (await hasAccess(request, env.SITE_KEY)))
+		) {
+			return new Response("Site password required", {
+				status: 403,
+				headers: { "cache-control": "no-store" }
+			});
+		}
+		return app.fetch(request, env, ctx);
+	},
 
 	/** Daily cron (wrangler triggers): drops audit events past the retention window. */
 	async scheduled(_event: unknown, env: Env) {

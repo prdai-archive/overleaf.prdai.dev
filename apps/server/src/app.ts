@@ -4,6 +4,7 @@ import { secureHeaders } from "hono/secure-headers";
 import { adminController } from "./controllers/admin.ts";
 import { accountController } from "./controllers/account.ts";
 import { filesController } from "./controllers/files.ts";
+import { mcpController } from "./controllers/mcp.ts";
 import { healthController } from "./controllers/health.ts";
 import { orgsController } from "./controllers/orgs.ts";
 import { projectsController } from "./controllers/projects.ts";
@@ -68,6 +69,7 @@ export function createApp(
 	app.route("/api/public", publicController);
 
 	app.use("/api/*", session, requireUser, rateLimit("api"));
+	app.route("/api/mcp", mcpController);
 	app.route("/api/me", accountController);
 	app.route("/api/projects", projectsController);
 	app.route("/api/projects", filesController);

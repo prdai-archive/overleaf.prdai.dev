@@ -110,7 +110,7 @@
 			note: "The most complete toolchain, at a size that suits a workbench more than a page load."
 		},
 		{
-			name: "GlyphTeX",
+			name: "overleaf.prdai.dev",
 			engine: "Tectonic XeTeX, xdvipdfmx, BibTeX",
 			files: "Prebundled, packs on demand",
 			offline: true,
@@ -142,8 +142,8 @@
 </script>
 
 <Seo
-	title="The GlyphTeX engine: how we got LaTeX compiling in a browser"
-	description="How GlyphTeX compiles LaTeX offline in the browser: why we picked Tectonic, the bugs we hit building it to WebAssembly, and how a compile actually runs."
+	title="The overleaf.prdai.dev engine: how we got LaTeX compiling in a browser"
+	description="How overleaf.prdai.dev compiles LaTeX offline in the browser: why we picked Tectonic, the bugs we hit building it to WebAssembly, and how a compile actually runs."
 	canonical="/engine"
 />
 

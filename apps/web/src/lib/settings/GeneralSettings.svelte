@@ -73,7 +73,7 @@
 
 	<SettingsSection
 		title="Where your work lives"
-		description="Nothing leaves this device unless you save a project to a GlyphTeX server."
+		description="Nothing leaves this device unless you save a project to a server."
 	>
 		<ul class="bg-tint divide-border flex flex-col divide-y rounded-xl">
 			<li class="flex flex-col gap-0.5 p-4">

@@ -58,7 +58,7 @@ export function openDb(): Promise<IDBDatabase> {
 		};
 		req.onerror = () => reject(new StorageError("Could not open local storage.", req.error));
 		req.onblocked = () =>
-			reject(new StorageError("Another GlyphTeX tab is holding storage open. Close it and retry."));
+			reject(new StorageError("Another tab is holding storage open. Close it and retry."));
 	}).catch((error) => {
 		open = null;
 		throw error;

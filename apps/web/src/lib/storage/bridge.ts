@@ -10,7 +10,7 @@ import {
 } from "./projects";
 
 /** Placeholder body for a binary file, which the text editor cannot represent. */
-const BINARY_NOTE = "% Binary file: edited outside GlyphTeX, included as-is.\n";
+const BINARY_NOTE = "% Binary file: edited outside the editor, included as-is.\n";
 
 /** Card metadata only: `files` carries paths so counts render without contents. */
 export function toProjectCard(p: StoredProject, userId: string | null): Project {

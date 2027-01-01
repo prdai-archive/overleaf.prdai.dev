@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { resolve } from "$app/paths";
 	import { Button } from "@glyphtex/ui/button";
-	import { Logo } from "@glyphtex/ui/logo";
+	import SiteLogo from "$lib/SiteLogo.svelte";
 	import DotField from "$lib/landing/DotField.svelte";
 	import { IconBook, IconHome } from "@tabler/icons-svelte";
 	import type { Snippet } from "svelte";
@@ -20,7 +20,7 @@
 </script>
 
 <svelte:head>
-	<title>{title} · GlyphTeX</title>
+	<title>{title} · overleaf.prdai.dev</title>
 	<meta name="robots" content="noindex" />
 </svelte:head>
 
@@ -31,8 +31,8 @@
 	<DotField seed={11} cols={16} rows={26} class="absolute top-10 left-0 hidden w-44 xl:block" />
 	<DotField seed={29} cols={16} rows={26} flip class="absolute right-0 bottom-10 hidden w-44 xl:block" />
 	<div class="relative flex w-full max-w-lg flex-col gap-6">
-		<a href={resolve('/workspace')} class="self-start" aria-label="GlyphTeX projects">
-			<Logo size={20} badge class="text-sm font-semibold" />
+		<a href={resolve('/workspace')} class="self-start" aria-label="overleaf.prdai.dev projects">
+			<SiteLogo size={20} class="text-sm font-semibold" />
 		</a>
 		<header class="flex flex-col gap-1">
 			<h1 class="display text-foreground text-4xl">{title}</h1>

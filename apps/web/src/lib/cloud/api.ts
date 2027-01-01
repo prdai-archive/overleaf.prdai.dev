@@ -130,7 +130,7 @@ export interface GitLink {
 	lastSyncedAt: string | null;
 }
 
-const OFFLINE = "Can't reach the GlyphTeX server. Check your connection and try again.";
+const OFFLINE = "Can't reach the server. Check your connection and try again.";
 
 const $fetch = createFetch({
 	baseURL: `${SERVER_URL}/api`,

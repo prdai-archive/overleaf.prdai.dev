@@ -63,7 +63,7 @@
 	}}
 />
 
-<CommandDialog bind:open label="Search GlyphTeX" description="Jump to a page or run an action">
+<CommandDialog bind:open label="Search overleaf.prdai.dev" description="Jump to a page or run an action">
 	<Command>
 		<CommandInput placeholder="Search pages and actions…" hint="Esc" />
 		<CommandList>

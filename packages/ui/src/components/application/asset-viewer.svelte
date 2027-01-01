@@ -163,7 +163,7 @@
 						<span class="font-mono">{leaf}</span> can't be opened as text, and this window has no
 						way to read its contents to preview it.
 					{:else}
-						<span class="font-mono">{leaf}</span> isn't text, an image, or a PDF, so GlyphTeX won't
+						<span class="font-mono">{leaf}</span> isn't text, an image, or a PDF, so the editor won't
 						render it without an external app.
 					{/if}
 				</p>

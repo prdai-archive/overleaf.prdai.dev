@@ -15,6 +15,7 @@
 	import { Dialog, DialogContent } from '@glyphtex/ui/dialog';
 	import { Logo } from '@glyphtex/ui/logo';
 	import { IconBrandGithub, IconWorld } from '@tabler/icons-svelte';
+	import { brandFor } from './brand';
 
 	// Informational About card: lockup, one-line description, version and links out.
 	let {
@@ -26,15 +27,17 @@
 		platform?: 'web' | 'desktop';
 		version?: string;
 	} = $props();
+
+	const brand = $derived(brandFor(platform));
 </script>
 
 <Dialog bind:open>
 	<DialogContent class="sm:max-w-md">
 		<div class="flex flex-col items-center gap-4 pt-2 text-center">
-			<Logo text={false} badge size={56} />
+			<Logo text={false} badge size={56} name={brand.name} markSrc={brand.mark} />
 
 			<div class="flex flex-col items-center gap-1.5">
-				<h2 class="font-display text-foreground text-xl font-semibold tracking-tight">GlyphTeX</h2>
+				<h2 class="font-display text-foreground text-xl font-semibold tracking-tight">{brand.name}</h2>
 				<p class="text-muted-foreground text-sm leading-relaxed text-balance">
 					A local-first LaTeX editor
 				</p>

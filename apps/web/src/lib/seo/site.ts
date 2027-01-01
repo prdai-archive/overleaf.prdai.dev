@@ -1,5 +1,5 @@
 export const SITE_URL = "https://overleaf.prdai.dev";
-export const SITE_NAME = "GlyphTeX";
+export const SITE_NAME = "overleaf.prdai.dev";
 export const SITE_TAGLINE = "A local-first LaTeX editor for academic writing";
 
 export const AUTHOR = {

@@ -35,6 +35,7 @@
 
 	interface Props {
 		open: boolean;
+		brandName?: string;
 		projects: Project[];
 		scopeHrefs?: Partial<Record<Scope, string>>;
 		settingsHref?: string;
@@ -49,6 +50,7 @@
 
 	let {
 		open = $bindable(false),
+		brandName = "GlyphTeX",
 		projects,
 		scopeHrefs,
 		settingsHref,
@@ -81,7 +83,7 @@
 <CommandDialog
 	bind:open
 	variant="framed"
-	label="Search GlyphTeX"
+	label="Search {brandName}"
 	description="Open a project, go somewhere or run an action"
 >
 	<Command variant="framed">

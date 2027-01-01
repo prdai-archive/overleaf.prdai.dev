@@ -508,8 +508,8 @@
 </script>
 
 <svelte:head>
-	<title>{titles[scope]} · GlyphTeX</title>
-	<meta name="description" content="Your GlyphTeX LaTeX documents, stored in this browser." />
+	<title>{titles[scope]} · overleaf.prdai.dev</title>
+	<meta name="description" content="Your LaTeX documents, stored in this browser." />
 </svelte:head>
 
 {#if failure}
@@ -528,7 +528,7 @@
 				<h1 class="text-xl font-medium">Local storage is unavailable</h1>
 				<p class="text-md text-muted-foreground">
 					Private windows and blocked site data both prevent saving. Allow site data for this site,
-					or reopen GlyphTeX in a normal window.
+					or reopen overleaf.prdai.dev in a normal window.
 				</p>
 			</div>
 			<Button variant="dark" class="w-full sm:w-auto" onclick={() => location.reload()}>Try again</Button>
