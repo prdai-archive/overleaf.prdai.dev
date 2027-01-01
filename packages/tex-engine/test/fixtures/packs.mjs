@@ -348,5 +348,20 @@ Some text with a citation-free sentence and an equation
 A chapter in its own file.
 \end{document}`
 		}
+	},
+	{
+		id: "postscript-fonts",
+		source: String.raw`\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage{helvet}
+\usepackage{courier}
+\usepackage{doi}
+\usepackage{hyperref}
+\usepackage{orcidlink}
+\begin{document}
+Times \textit{italic} \textbf{bold} \textsf{Helvetica} \texttt{Courier}
+\orcidlink{0000-0002-1825-0097} \doi{10.1000/182}
+\end{document}`
 	}
 ];

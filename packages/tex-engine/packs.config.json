@@ -172,6 +172,29 @@
 			"description": "The Monthly Notices of the Royal Astronomical Society class and its BibTeX style.",
 			"packages": ["mnras"],
 			"include": ["mnras.bst"]
+		},
+		{
+			"id": "postscript-fonts",
+			"label": "Times, Helvetica & DOI links",
+			"description": "The Times, Helvetica and Courier text fonts that arXiv and conference templates select, plus the doi and orcidlink packages.",
+			"packages": ["doi", "orcidlink", "times", "helvet", "courier"],
+			"include": [
+				"ptm*.tfm",
+				"ptm*.vf",
+				"phv*.tfm",
+				"phv*.vf",
+				"pcr*.tfm",
+				"pcr*.vf",
+				"utm*.pfb",
+				"uhv*.pfb",
+				"ucr*.pfb",
+				"*ptm.fd",
+				"*phv.fd",
+				"*pcr.fd",
+				"8r.enc",
+				"ecrm*.tfm",
+				"tcrm*.tfm"
+			]
 		}
 	]
 }
