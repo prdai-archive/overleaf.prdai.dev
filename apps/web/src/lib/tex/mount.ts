@@ -59,3 +59,14 @@ export function mountDocument(
 
 	return { doc: docId, files: incoming };
 }
+
+const stem = (name: string) => name.slice(name.lastIndexOf("/") + 1).replace(/\.[^.]*$/, "");
+
+// Looking for `\includegraphics{chart}` makes TeX probe `chart.sty` and `chart.cls` too.
+export function dropProjectProbes(
+	unsupported: readonly string[],
+	files: readonly CompileFile[]
+): string[] {
+	const own = new Set(files.map((f) => stem(f.name)));
+	return unsupported.filter((name) => !own.has(stem(name)));
+}

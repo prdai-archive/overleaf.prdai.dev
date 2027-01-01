@@ -12,7 +12,7 @@ import {
 import { untar, gunzip } from "./tar";
 import { loadManifest, openEngineCache } from "./manifest";
 import { fetchPack, installedPacks, loadPackIndex } from "./packs";
-import { emptyMount, mountDocument, shadowsBundle } from "./mount";
+import { dropProjectProbes, emptyMount, mountDocument, shadowsBundle } from "./mount";
 import type { WorkerRequest, WorkerResponse } from "./protocol";
 
 const post = (message: WorkerResponse, transfer: Transferable[] = []) =>
@@ -304,7 +304,9 @@ self.onmessage = async (event: MessageEvent<WorkerRequest>) => {
 						status: result.status,
 						message: result.message ?? undefined,
 						missingPacks: resolution?.packs,
-						unsupportedFiles: resolution?.unsupported
+						unsupportedFiles: resolution
+							? dropProjectProbes(resolution.unsupported, request.files)
+							: undefined
 					},
 					// Transfer, not copy: the PDF is megabytes and nothing here rereads it.
 					output ? [output.buffer as ArrayBuffer] : []
