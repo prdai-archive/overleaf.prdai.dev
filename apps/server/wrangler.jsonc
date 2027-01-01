@@ -29,7 +29,12 @@
 	"send_email": [{ "name": "EMAIL" }],
 	// Lets /api/public/info report when this version was deployed.
 	"version_metadata": { "binding": "CF_VERSION_METADATA" },
-	// Worker secrets: BETTER_AUTH_SECRET and DATABASE_URL.
+	"hyperdrive": [
+		{
+			"binding": "HYPERDRIVE",
+			"id": "4471dc5e51cb45158d5049121115eac6"
+		}
+	],
 	// One object per live file; SQLite-backed so it is available on the Workers Free plan.
 	"durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "ProjectRoom" }] },
 	"migrations": [{ "tag": "v1", "new_sqlite_classes": ["ProjectRoom"] }],
