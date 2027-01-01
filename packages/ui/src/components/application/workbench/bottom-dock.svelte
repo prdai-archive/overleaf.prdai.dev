@@ -65,7 +65,7 @@
 </script>
 
 {#snippet row(problem: (typeof compile.problems)[number])}
-	<span class="mt-0.5 shrink-0">
+	<span class="relative mt-0.5 shrink-0">
 		<!-- Shape and a word carry severity, not colour alone. -->
 		{#if problem.severity === 'info'}
 			<IconInfoCircle size={14} class="text-muted-foreground" aria-hidden="true" />

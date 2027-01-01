@@ -568,7 +568,7 @@
 {:else if project && initialFiles}
 	<!-- svelte-ignore a11y_no_static_element_interactions -->
 	<div
-		class="flex h-dvh flex-col"
+		class="relative flex h-dvh flex-col overflow-clip"
 		ondragover={onDragOver}
 		ondragleave={() => (dragging = false)}
 		ondrop={onDrop}
