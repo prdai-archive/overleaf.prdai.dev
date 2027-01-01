@@ -34,6 +34,8 @@
 	import { checkEngineUpdate } from "$lib/tex/update";
 	import MainFileDialog from "$lib/MainFileDialog.svelte";
 	import ReviewPanel from "$lib/review/ReviewPanel.svelte";
+	import { cloudSession } from "$lib/cloud/session.svelte";
+	import { reviewStore } from "$lib/review/store.svelte";
 	import SelectionToolbar from "$lib/review/SelectionToolbar.svelte";
 	import EditorLoading from "$lib/workspace/EditorLoading.svelte";
 	import EngineNotices from "$lib/EngineNotices.svelte";
@@ -206,6 +208,7 @@
 	// the Explorer's "main" badge and the compile entry agree.
 	function onReady(controller: WorkbenchController): void {
 		ctrl = controller;
+		reviewStore.reveal = () => controller.layout.selectView("review");
 		const entry = project?.entry;
 		const match = controller.files.files.find((f) => f.name === entry);
 		if (match) void controller.files.setMain(match.id, { silent: true });
@@ -634,7 +637,7 @@
 					compileFiles={ready ? runCompile : undefined}
 					statusNote={project.remoteId ? 'Engine: on-device · Linked to server' : 'Engine: on-device'}
 					headerActions={actions && project ? headerActions : undefined}
-					aside={reviewAside}
+					reviewPanel={project.remoteId && cloudSession.signedIn ? reviewAside : undefined}
 				/>
 			{/key}
 		</div>

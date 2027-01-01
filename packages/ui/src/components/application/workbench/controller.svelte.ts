@@ -95,8 +95,8 @@ export type WorkbenchProps = {
 	onDownload?: (req: DownloadRequest) => void;
 	/** Host buttons in the title bar's action cluster (web: Share). */
 	headerActions?: Snippet;
-	/** Host-owned docked column beside the editor, inside the workbench row (web: review). */
-	aside?: Snippet;
+	/** Host-owned comments view, shown as a side panel tab (web). */
+	reviewPanel?: Snippet;
 };
 
 export class WorkbenchController {

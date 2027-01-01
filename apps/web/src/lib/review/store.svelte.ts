@@ -1,4 +1,3 @@
-import { PersistedState } from "@glyphtex/ui/persisted-state";
 import type { ReviewAnchor } from "@glyphtex/ui/review";
 
 import { type ReviewComment, type ReviewSuggestion, cloud } from "$lib/cloud/api";
@@ -24,7 +23,7 @@ export type ReviewView = "current" | "overview";
 
 /**
  * The single owner of the open file's comments and suggestions, the project overview,
- * the docked panel state, and the active card/draft. Everything else reads from here.
+ * and the active card/draft. Everything else reads from here.
  */
 class ReviewStore {
 	comments = $state<ReviewComment[]>([]);
@@ -42,22 +41,13 @@ class ReviewStore {
 	selected = $state<ReviewSelected | null>(null);
 	draft = $state<ReviewDraft | null>(null);
 
-	#open = new PersistedState<boolean>("glyphtex:review-open", false);
 	#remoteId = "";
 	#path = "";
 	#seq = 0;
 	#overviewSeq = 0;
 
-	get open(): boolean {
-		return this.#open.current;
-	}
-	set open(value: boolean) {
-		this.#open.current = value;
-	}
-
-	toggleOpen(): void {
-		this.open = !this.open;
-	}
+	/** Host hook: bring the comments tab into view. */
+	reveal?: () => void;
 
 	/** Load (or clear) for a remote id + file path; a no-op when both are unchanged. */
 	sync(remoteId: string, path: string): void {
@@ -109,7 +99,7 @@ class ReviewStore {
 	): void {
 		const path = this.#path;
 		if (!path || selection.to <= selection.from) return;
-		this.open = true;
+		this.reveal?.();
 		this.view = "current";
 		this.selected = null;
 		this.draft = {
@@ -127,7 +117,7 @@ class ReviewStore {
 		this.draft = null;
 	}
 
-	/** Clear document-scoped state on leaving the document; keep the remembered panel state. */
+	/** Clear document-scoped state on leaving the document. */
 	reset(): void {
 		this.#remoteId = "";
 		this.#path = "";

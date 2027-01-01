@@ -54,7 +54,7 @@
 			? { from: reviewStore.draft.from, to: reviewStore.draft.to }
 			: null;
 		reviewBridge.open = (kind, id) => {
-			reviewStore.open = true;
+			reviewStore.reveal?.();
 			reviewStore.setView("current");
 			reviewStore.select(kind, id, reviewBridge.path);
 		};
@@ -78,6 +78,7 @@
 	// Leaving the document must not leave the next one live.
 	$effect(() => () => {
 		live.config = null;
+		reviewStore.reset();
 	});
 
 	async function saveToCloud() {
@@ -112,12 +113,12 @@
 				{/snippet}
 			</DropdownMenuTrigger>
 			<DropdownMenuContent align="end" class="w-64">
-				<DropdownMenuItem onSelect={() => reviewStore.toggleOpen()}>
+				<DropdownMenuItem onSelect={() => reviewStore.reveal?.()}>
 					<IconMessage />
 					<span class="flex min-w-0 flex-col">
 						<span>Review</span>
 						<span class="text-muted-foreground text-xs">
-							{reviewStore.open ? "Hide comments and suggestions" : "Comments and suggestions"}
+							Comments and suggestions
 						</span>
 					</span>
 				</DropdownMenuItem>

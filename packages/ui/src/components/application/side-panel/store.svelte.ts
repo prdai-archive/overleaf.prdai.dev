@@ -105,9 +105,11 @@ export class SidePanelStore {
 			? "Project"
 			: view === "search"
 				? "Search"
-				: view === "git"
-					? "Source Control"
-					: "Settings";
+				: view === "review"
+					? "Comments"
+					: view === "git"
+						? "Source Control"
+						: "Settings";
 	}
 
 	get rootNodes(): TreeNode[] {
