@@ -33,6 +33,8 @@
 	import { engineUpdates } from "$lib/tex/update.svelte";
 	import { checkEngineUpdate } from "$lib/tex/update";
 	import MainFileDialog from "$lib/MainFileDialog.svelte";
+	import ReviewPanel from "$lib/review/ReviewPanel.svelte";
+	import SelectionToolbar from "$lib/review/SelectionToolbar.svelte";
 	import EditorLoading from "$lib/workspace/EditorLoading.svelte";
 	import EngineNotices from "$lib/EngineNotices.svelte";
 	import { onWorkingTreeChanged } from "$lib/git";
@@ -207,6 +209,18 @@
 		const entry = project?.entry;
 		const match = controller.files.files.find((f) => f.name === entry);
 		if (match) void controller.files.setMain(match.id, { silent: true });
+	}
+
+	function openReviewFile(path: string): void {
+		const controller = ctrl;
+		if (!controller) return;
+		const file = controller.files.files.find((f) => f.name === path);
+		if (!file) {
+			toast.info("That file is not in this project anymore.");
+			return;
+		}
+		if (controller.layout.docMode !== "latex") controller.layout.docMode = "latex";
+		controller.files.openFile(file.id);
 	}
 
 	// Asked once per project, before the first compile can build the wrong file.
@@ -530,6 +544,12 @@
 	{#if project}{@render actions?.(project)}{/if}
 {/snippet}
 
+{#snippet reviewAside()}
+	{#if project}
+		<ReviewPanel document={project} onopenfile={openReviewFile} />
+	{/if}
+{/snippet}
+
 {#snippet notice(title: string, body: string, retry: boolean)}
 	<main id="main" class="bg-canvas flex min-h-dvh items-center justify-center px-4 py-10">
 		<div class="panel-card flex w-full max-w-md flex-col items-center gap-4 p-8 text-center">
@@ -614,9 +634,12 @@
 					compileFiles={ready ? runCompile : undefined}
 					statusNote={project.remoteId ? 'Engine: on-device · Linked to server' : 'Engine: on-device'}
 					headerActions={actions && project ? headerActions : undefined}
+					aside={reviewAside}
 				/>
 			{/key}
 		</div>
+
+		<SelectionToolbar document={project} />
 
 		{#if dragging}
 			<div

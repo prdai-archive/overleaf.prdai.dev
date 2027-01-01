@@ -41,7 +41,7 @@ import {
 	type DecorationSet
 } from "@codemirror/view";
 import { editorTheme, latex } from "@glyphtex/ui/editor";
-import { reviewBridge, type ReviewAnchor } from "@glyphtex/ui/review";
+import { reviewBridge, type ReviewAnchor, type ReviewSelection } from "@glyphtex/ui/review";
 import { locate } from "@glyphtex/ui/review-anchor";
 
 import { applyCase } from "../case-preserve";
@@ -106,7 +106,40 @@ const suggestionMark = (id: string, replacement: string) =>
 		replacement,
 		attributes: { "data-review-kind": "suggestion", "data-review-id": id }
 	});
+const draftMark = Decoration.mark({ class: "cm-review-draft" });
 const setReviewAnchors = StateEffect.define<readonly ReviewAnchor[]>();
+const setReviewDraft = StateEffect.define<{ from: number; to: number } | null>();
+
+const reviewDraftField = StateField.define<DecorationSet>({
+	create: () => Decoration.none,
+	update(deco, tr) {
+		let next = deco.map(tr.changes);
+		for (const effect of tr.effects) {
+			if (!effect.is(setReviewDraft)) continue;
+			const range = effect.value;
+			next =
+				range && range.to > range.from && range.to <= tr.state.doc.length
+					? Decoration.set([draftMark.range(range.from, range.to)])
+					: Decoration.none;
+		}
+		return next;
+	},
+	provide: (f) => EditorView.decorations.from(f)
+});
+
+function selectionOf(view: EditorView): ReviewSelection | null {
+	const { from, to } = view.state.selection.main;
+	if (from === to) return null;
+	const text = view.state.sliceDoc(from, to);
+	const at = view.coordsAtPos(to) ?? view.coordsAtPos(from);
+	if (!at) return null;
+	return {
+		from,
+		to,
+		text,
+		rect: { left: at.left, top: at.top, right: at.right, bottom: at.bottom }
+	};
+}
 
 function buildReviewDecorations(text: string, anchors: readonly ReviewAnchor[]): DecorationSet {
 	const ranges: Range<Decoration>[] = [];
@@ -221,9 +254,15 @@ export class CodeEditorController {
 			state: EditorState.create({ doc: init.value, extensions: this.#extensions(init) })
 		});
 		this.view = view;
+		const onScroll = () => {
+			if (this.view === view) reviewBridge.selection = selectionOf(view);
+		};
+		view.scrollDOM.addEventListener("scroll", onScroll, { passive: true });
 		return () => {
+			view.scrollDOM.removeEventListener("scroll", onScroll);
 			view.destroy();
 			this.view = undefined;
+			reviewBridge.selection = null;
 		};
 	}
 
@@ -245,6 +284,7 @@ export class CodeEditorController {
 			history(),
 			searchField,
 			reviewField,
+			reviewDraftField,
 			// Prose types mostly words, so the popup opens from the language's own
 			// context checks rather than on every character.
 			autocompletion({ defaultKeymap: false, icons: false, closeOnBlur: true }),
@@ -270,6 +310,9 @@ export class CodeEditorController {
 					const head = update.state.selection.main.head;
 					const line = update.state.doc.lineAt(head);
 					this.#cb.oncursor({ line: line.number, column: head - line.from + 1 });
+				}
+				if (update.selectionSet || update.docChanged) {
+					reviewBridge.selection = selectionOf(update.view);
 				}
 			}),
 			this.#theme.of(editorTheme(init.theme)),
@@ -554,5 +597,10 @@ export class CodeEditorController {
 	/** Paint (or clear) the inline review highlights for the open file's anchors. */
 	setReviewAnchors(anchors: readonly ReviewAnchor[]): void {
 		this.view?.dispatch({ effects: setReviewAnchors.of(anchors) });
+	}
+
+	/** Keep the selected range visibly highlighted while its draft card is open. */
+	setReviewDraft(range: { from: number; to: number } | null): void {
+		this.view?.dispatch({ effects: setReviewDraft.of(range) });
 	}
 }

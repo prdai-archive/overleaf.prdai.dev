@@ -286,6 +286,8 @@
 					</div>
 				</div>
 
+				{@render props.aside?.()}
+
 				<RightPanel {ctrl} />
 			</div>
 		</main>

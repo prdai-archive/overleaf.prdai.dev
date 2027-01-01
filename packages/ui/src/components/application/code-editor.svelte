@@ -117,6 +117,7 @@
 	// Inline review highlights: the host writes anchors into the shared bridge; the
 	// controller re-finds them against this document and paints them.
 	$effect(() => ctrl?.setReviewAnchors(reviewBridge.anchors));
+	$effect(() => ctrl?.setReviewDraft(reviewBridge.draft));
 
 	// --- Imperative API (accessed via bind:this from a toolbar, etc.) ---------
 	/** The controller loads asynchronously; until it does, every method below is

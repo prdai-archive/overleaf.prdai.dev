@@ -505,6 +505,13 @@
 	border-radius: 2px;
 }
 
+/* The selection a comment/suggestion draft will anchor to, kept visible while typing in the sidebar. */
+.cm-review-draft {
+	background-color: color-mix(in oklab, var(--primary) 22%, transparent);
+	box-shadow: inset 0 -2px 0 0 color-mix(in oklab, var(--primary) 65%, transparent);
+	border-radius: 2px;
+}
+
 /* Hover tooltip showing a suggestion's proposed replacement. */
 .cm-review-replacement {
 	max-width: 24em;
