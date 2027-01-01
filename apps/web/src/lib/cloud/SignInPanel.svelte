@@ -373,7 +373,7 @@
 
 		<div class="text-muted-foreground flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
 			{#if mode === "signin"}
-				<span>New to GlyphTeX? <button type="button" class="text-foreground underline underline-offset-4" onclick={() => setMode("signup")}>Create an account</button></span>
+				<span>New here? <button type="button" class="text-foreground underline underline-offset-4" onclick={() => setMode("signup")}>Create an account</button></span>
 			{:else}
 				<span>Have an account? <button type="button" class="text-foreground underline underline-offset-4" onclick={() => setMode("signin")}>Sign in</button></span>
 			{/if}

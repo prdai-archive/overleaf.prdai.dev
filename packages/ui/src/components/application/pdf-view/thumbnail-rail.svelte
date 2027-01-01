@@ -52,7 +52,12 @@
 
 	// Follow the viewport: scrolling the PDF keeps the matching thumbnail visible.
 	$effect(() => {
-		listEl?.querySelector(`[data-page="${current}"]`)?.scrollIntoView({ block: "nearest" });
+		const item = listEl?.querySelector<HTMLElement>(`[data-page="${current}"]`);
+		if (!listEl || !item) return;
+		// Not scrollIntoView: it also scrolls every ancestor and drags the whole workspace up.
+		const list = listEl.getBoundingClientRect();
+		const box = item.getBoundingClientRect();
+		listEl.scrollTop += Math.min(box.top - list.top, 0) + Math.max(box.bottom - list.bottom, 0);
 	});
 </script>
 

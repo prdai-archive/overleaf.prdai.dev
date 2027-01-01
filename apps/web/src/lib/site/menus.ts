@@ -178,7 +178,7 @@ export const menus: Menu[] = [
 				icon: IconServer
 			},
 			{
-				label: "Open in GlyphTeX",
+				label: "Open in overleaf.prdai.dev",
 				desc: "Link to a project from your own site or repository.",
 				href: "/developers/open-in-glyphtex",
 				icon: IconSwitchHorizontal

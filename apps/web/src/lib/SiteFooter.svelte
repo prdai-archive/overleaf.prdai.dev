@@ -4,7 +4,7 @@
 	import { footerCols, footerSocials } from "$lib/landing/nav-data";
 	import RollText from "$lib/site/RollText.svelte";
 	import { Button } from "@glyphtex/ui/button";
-	import { Logo } from "@glyphtex/ui/logo";
+	import SiteLogo from "$lib/SiteLogo.svelte";
 	import { IconBrandGithub, IconWorld, IconMail } from "@tabler/icons-svelte";
 
 	const home = resolve("/");
@@ -28,9 +28,9 @@
 			<a
 				href={home}
 				class="flex w-fit items-center rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring"
-				aria-label="GlyphTeX home"
+				aria-label="overleaf.prdai.dev home"
 			>
-				<Logo size={24} badge class="text-base" />
+				<SiteLogo size={24} class="text-base" />
 			</a>
 			<p class="max-w-xs text-sm text-pretty text-muted-foreground">
 				A free, open source LaTeX editor that compiles in your browser. Your projects are plain .tex

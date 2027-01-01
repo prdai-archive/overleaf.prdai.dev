@@ -22,7 +22,7 @@
 	onMount(async () => {
 		if (!cloudEnabled) {
 			phase = "error";
-			error = "This GlyphTeX has no server configured.";
+			error = "This site has no server configured.";
 			return;
 		}
 		// Hydrated from the server render in the workspace layout; this only calls out if that couldn't check.

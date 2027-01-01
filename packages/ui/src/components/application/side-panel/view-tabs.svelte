@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Tooltip, TooltipContent, TooltipTrigger } from "@glyphtex/ui/tooltip";
-	import { IconFiles, IconGitBranch, IconSearch } from "@tabler/icons-svelte";
+	import { IconFiles, IconGitBranch, IconMessage, IconSearch } from "@tabler/icons-svelte";
 
 	import type { ActivityView } from "./types";
 
@@ -9,20 +9,26 @@
 	let {
 		active = "files",
 		gitReady = true,
+		reviewReady = false,
 		onselect
 	}: {
 		active?: ActivityView;
 		/** Hides Changes entirely. Source control is desktop-only. */
 		gitReady?: boolean;
+		/** Shows Comments, when the host supplies that view. */
+		reviewReady?: boolean;
 		onselect?: (view: ActivityView) => void;
 	} = $props();
 
 	const ALL: { id: ActivityView; label: string; icon: typeof IconFiles }[] = [
 		{ id: "files", label: "Project", icon: IconFiles },
 		{ id: "search", label: "Search", icon: IconSearch },
+		{ id: "review", label: "Comments", icon: IconMessage },
 		{ id: "git", label: "Changes", icon: IconGitBranch }
 	];
-	const views = $derived(ALL.filter((v) => v.id !== "git" || gitReady));
+	const views = $derived(
+		ALL.filter((v) => (v.id !== "git" || gitReady) && (v.id !== "review" || reviewReady))
+	);
 </script>
 
 <div class="flex min-w-0 items-center gap-0.5" role="group" aria-label="Panel views">

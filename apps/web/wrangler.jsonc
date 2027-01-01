@@ -1,15 +1,19 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "glyphtex-web",
-	"main": ".svelte-kit/cloudflare/_worker.js",
+	"main": "worker.ts",
 	"compatibility_date": "2025-05-05",
 	"compatibility_flags": ["nodejs_compat"],
 	"assets": {
 		"binding": "ASSETS",
+		"run_worker_first": true,
 		"directory": ".svelte-kit/cloudflare"
 	},
-	// PUBLIC_GA_ID and PUBLIC_GLYPHTEX_SERVER_URL are unset: no third-party analytics,
-	// and account/cloud features stay hidden on this deployment.
+	"ratelimits": [
+		{ "name": "SITE_LIMIT", "namespace_id": "1013", "simple": { "limit": 5, "period": 60 } }
+	],
+	"services": [{ "binding": "API", "service": "overleaf-api" }],
+	"vars": { "PUBLIC_GLYPHTEX_SERVER_URL": "https://overleaf.prdai.dev" },
 	// Requires `prdai.dev` to be a zone on the same account as CLOUDFLARE_ACCOUNT_ID;
 	// wrangler then provisions the DNS record and cert.
 	"routes": [

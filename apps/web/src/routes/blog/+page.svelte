@@ -23,7 +23,7 @@
 		serialise({
 			"@context": "https://schema.org",
 			"@type": "Blog",
-			name: "GlyphTeX Blog",
+			name: "overleaf.prdai.dev Blog",
 			url: `${SITE_URL}/blog`,
 			blogPost: data.posts.slice(0, 20).map((post) =>
 				articleLd({
@@ -46,11 +46,11 @@
 	);
 </script>
 
-<Seo title="GlyphTeX Blog" {description} canonical="/blog" jsonld={[listLd, crumbLd]} />
+<Seo title="overleaf.prdai.dev Blog" {description} canonical="/blog" jsonld={[listLd, crumbLd]} />
 
 <RailFrame>
 	<RailRow divider={false} label="Blog">
-		<PageHero badge="Writing, compiled locally" title="The GlyphTeX" accent="blog" lede={description}>
+		<PageHero badge="Writing, compiled locally" title="The overleaf.prdai.dev" accent="blog" lede={description}>
 			{#snippet actions()}
 				<Button href="/blog/rss.xml" variant="outline">
 					<IconRss />

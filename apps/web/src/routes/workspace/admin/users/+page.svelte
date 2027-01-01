@@ -111,7 +111,7 @@
 		impersonate: {
 			title: "View as this user",
 			body: (u) =>
-				`You will see GlyphTeX as ${u.email} does, until you stop. The session is recorded and expires after an hour.`,
+				`You will see overleaf.prdai.dev as ${u.email} does, until you stop. The session is recorded and expires after an hour.`,
 			cta: "Start viewing"
 		},
 		"sign-out": {

@@ -24,7 +24,8 @@ import {
 	StateEffect,
 	StateField,
 	Transaction,
-	type Extension
+	type Extension,
+	type Range
 } from "@codemirror/state";
 import {
 	Decoration,
@@ -33,12 +34,15 @@ import {
 	dropCursor,
 	highlightActiveLine,
 	highlightActiveLineGutter,
+	hoverTooltip,
 	keymap,
 	lineNumbers,
 	rectangularSelection,
 	type DecorationSet
 } from "@codemirror/view";
 import { editorTheme, latex } from "@glyphtex/ui/editor";
+import { reviewBridge, type ReviewAnchor, type ReviewSelection } from "@glyphtex/ui/review";
+import { locate } from "@glyphtex/ui/review-anchor";
 
 import { applyCase } from "../case-preserve";
 import { buildRegex, expandReplacement } from "./search";
@@ -85,6 +89,119 @@ const searchField = StateField.define<DecorationSet>({
 		return next;
 	},
 	provide: (f) => EditorView.decorations.from(f)
+});
+
+// --- Inline review -----------------------------------------------------------
+// The host owns the loaded comments/suggestions and hands the controller their
+// anchors; here they are re-found against this document and painted, so edits
+// shift the highlights along with the text they point at.
+const commentMark = (id: string) =>
+	Decoration.mark({
+		class: "cm-review-comment",
+		attributes: { "data-review-kind": "comment", "data-review-id": id }
+	});
+const suggestionMark = (id: string, replacement: string) =>
+	Decoration.mark({
+		class: "cm-review-suggestion",
+		replacement,
+		attributes: { "data-review-kind": "suggestion", "data-review-id": id }
+	});
+const draftMark = Decoration.mark({ class: "cm-review-draft" });
+const setReviewAnchors = StateEffect.define<readonly ReviewAnchor[]>();
+const setReviewDraft = StateEffect.define<{ from: number; to: number } | null>();
+
+const reviewDraftField = StateField.define<DecorationSet>({
+	create: () => Decoration.none,
+	update(deco, tr) {
+		let next = deco.map(tr.changes);
+		for (const effect of tr.effects) {
+			if (!effect.is(setReviewDraft)) continue;
+			const range = effect.value;
+			next =
+				range && range.to > range.from && range.to <= tr.state.doc.length
+					? Decoration.set([draftMark.range(range.from, range.to)])
+					: Decoration.none;
+		}
+		return next;
+	},
+	provide: (f) => EditorView.decorations.from(f)
+});
+
+function selectionOf(view: EditorView): ReviewSelection | null {
+	const { from, to } = view.state.selection.main;
+	if (from === to) return null;
+	const text = view.state.sliceDoc(from, to);
+	const at = view.coordsAtPos(to) ?? view.coordsAtPos(from);
+	if (!at) return null;
+	return {
+		from,
+		to,
+		text,
+		rect: { left: at.left, top: at.top, right: at.right, bottom: at.bottom }
+	};
+}
+
+function buildReviewDecorations(text: string, anchors: readonly ReviewAnchor[]): DecorationSet {
+	const ranges: Range<Decoration>[] = [];
+	for (const anchor of anchors) {
+		const spot = locate(text, { from: anchor.from, to: anchor.to, quote: anchor.quote });
+		if (!spot || spot.to <= spot.from || spot.to > text.length) continue;
+		ranges.push(
+			anchor.kind === "comment"
+				? commentMark(anchor.id).range(spot.from, spot.to)
+				: suggestionMark(anchor.id, anchor.replacement ?? "").range(spot.from, spot.to)
+		);
+	}
+	return Decoration.set(ranges, true);
+}
+
+const reviewField = StateField.define<DecorationSet>({
+	create: () => Decoration.none,
+	update(deco, tr) {
+		let next = deco.map(tr.changes);
+		for (const effect of tr.effects) {
+			if (!effect.is(setReviewAnchors)) continue;
+			next = buildReviewDecorations(tr.state.doc.toString(), effect.value);
+		}
+		return next;
+	},
+	provide: (f) => [
+		EditorView.decorations.from(f),
+		// A suggestion's proposed replacement, shown on hover.
+		hoverTooltip((view, pos) => {
+			let replacement: string | undefined;
+			view.state.field(f).between(pos, pos, (from, to, value) => {
+				if (pos >= from && pos <= to && value.spec.replacement !== undefined) {
+					replacement = value.spec.replacement as string;
+					return false;
+				}
+			});
+			if (replacement === undefined) return null;
+			const text = replacement;
+			return {
+				pos,
+				above: true,
+				create: () => {
+					const dom = document.createElement("div");
+					dom.className = "cm-review-replacement";
+					dom.textContent = text;
+					return { dom };
+				}
+			};
+		}),
+		// A click on a highlight asks the host to open the panel on that item.
+		EditorView.domEventHandlers({
+			mousedown: (event) => {
+				if (event.button !== 0) return false;
+				const el = (event.target as HTMLElement | null)?.closest?.("[data-review-id]");
+				if (!(el instanceof HTMLElement)) return false;
+				const kind = el.getAttribute("data-review-kind");
+				const id = el.getAttribute("data-review-id");
+				if (kind && id) reviewBridge.open?.(kind as "comment" | "suggestion", id);
+				return false;
+			}
+		})
+	]
 });
 
 function languageExtension(lang: EditorLanguage): Extension {
@@ -137,9 +254,15 @@ export class CodeEditorController {
 			state: EditorState.create({ doc: init.value, extensions: this.#extensions(init) })
 		});
 		this.view = view;
+		const onScroll = () => {
+			if (this.view === view) reviewBridge.selection = selectionOf(view);
+		};
+		view.scrollDOM.addEventListener("scroll", onScroll, { passive: true });
 		return () => {
+			view.scrollDOM.removeEventListener("scroll", onScroll);
 			view.destroy();
 			this.view = undefined;
+			reviewBridge.selection = null;
 		};
 	}
 
@@ -160,6 +283,8 @@ export class CodeEditorController {
 			highlightSelectionMatches(),
 			history(),
 			searchField,
+			reviewField,
+			reviewDraftField,
 			// Prose types mostly words, so the popup opens from the language's own
 			// context checks rather than on every character.
 			autocompletion({ defaultKeymap: false, icons: false, closeOnBlur: true }),
@@ -185,6 +310,9 @@ export class CodeEditorController {
 					const head = update.state.selection.main.head;
 					const line = update.state.doc.lineAt(head);
 					this.#cb.oncursor({ line: line.number, column: head - line.from + 1 });
+				}
+				if (update.selectionSet || update.docChanged) {
+					reviewBridge.selection = selectionOf(update.view);
 				}
 			}),
 			this.#theme.of(editorTheme(init.theme)),
@@ -464,5 +592,15 @@ export class CodeEditorController {
 	/** Clear the highlight (closing the search panel). */
 	clearSearch(): void {
 		this.view?.dispatch({ effects: setMatches.of([]) });
+	}
+
+	/** Paint (or clear) the inline review highlights for the open file's anchors. */
+	setReviewAnchors(anchors: readonly ReviewAnchor[]): void {
+		this.view?.dispatch({ effects: setReviewAnchors.of(anchors) });
+	}
+
+	/** Keep the selected range visibly highlighted while its draft card is open. */
+	setReviewDraft(range: { from: number; to: number } | null): void {
+		this.view?.dispatch({ effects: setReviewDraft.of(range) });
 	}
 }

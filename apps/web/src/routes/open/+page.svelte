@@ -53,7 +53,7 @@
 
 {#if parsed?.ok}
 	<CloudPage
-		title="Open in GlyphTeX"
+		title="Open in overleaf.prdai.dev"
 		eyebrow="open"
 		description="A link or site asked to open this document. It is copied into this browser; nothing runs until you compile."
 	>
@@ -68,7 +68,7 @@
 			{/if}
 			{#if parsed.request.engine && parsed.request.engine !== "xelatex"}
 				<dt class="text-muted-foreground">Engine</dt>
-				<dd class="text-foreground">Asked for {parsed.request.engine}; GlyphTeX compiles with XeTeX.</dd>
+				<dd class="text-foreground">Asked for {parsed.request.engine}; overleaf.prdai.dev compiles with XeTeX.</dd>
 			{/if}
 		</dl>
 		{#if preview}
@@ -78,14 +78,14 @@
 		<div class="flex flex-wrap gap-2">
 			<Button variant="dark" disabled={busy} onclick={open}>
 				{#if busy}<IconLoader2 class="animate-spin" />{/if}
-				Open in GlyphTeX
+				Open in overleaf.prdai.dev
 			</Button>
 			<Button variant="ghost" href={resolve("/")}>Cancel</Button>
 		</div>
 	</CloudPage>
 {:else}
 	<CloudPage
-		title="Open in GlyphTeX"
+		title="Open in overleaf.prdai.dev"
 		eyebrow="open"
 		description={formError ?? (parsed && !parsed.ok ? parsed.error : "Nothing to open. See the guide for the link format.")}
 	>

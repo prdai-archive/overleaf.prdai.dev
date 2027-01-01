@@ -71,7 +71,7 @@ sw.addEventListener("fetch", (event) => {
 
 	// Engine artifacts pass through: the TeX worker owns ENGINE_CACHE, and caching
 	// them here too would duplicate ~15 MB and let the copies disagree on version.
-	if (url.pathname.startsWith("/engine/")) return;
+	if (url.pathname.startsWith("/engine/") || url.pathname.startsWith("/api/")) return;
 
 	event.respondWith(
 		(async () => {

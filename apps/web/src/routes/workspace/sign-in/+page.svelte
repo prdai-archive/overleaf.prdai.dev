@@ -70,7 +70,7 @@
 {#if !cloudEnabled}
 	<CloudPage
 		title="Accounts aren't set up here"
-		description="This GlyphTeX has no server configured, so documents stay in your browser. Nothing to sign in to."
+		description="This site has no server configured, so documents stay in your browser. Nothing to sign in to."
 		footer={back}
 	>
 		<p class="text-muted-foreground text-sm">

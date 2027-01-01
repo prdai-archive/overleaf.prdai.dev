@@ -2,7 +2,7 @@
 
 /** Which view the panel is showing. Was the vertical activity rail's job; the
  *  panel now carries its own horizontal tabs. */
-export type ActivityView = "files" | "search" | "git";
+export type ActivityView = "files" | "search" | "review" | "git";
 
 export type FileMeta = { id: string; name: string };
 

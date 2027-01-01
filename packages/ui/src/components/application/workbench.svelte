@@ -56,6 +56,7 @@
 {#snippet sidePanel(width: number)}
 			<SidePanel
 				view={layout.activeView}
+				review={props.reviewPanel}
 				files={files.files}
 				folders={files.extraFolders}
 				recent={files.recentFiles}

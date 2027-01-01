@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { settings } from "@glyphtex/ui/settings";
 	import { IconGitBranch } from "@tabler/icons-svelte";
+	import type { Snippet } from "svelte";
 	import { cubicOut } from "svelte/easing";
 	import { MediaQuery } from "svelte/reactivity";
 	import { fly } from "svelte/transition";
@@ -97,7 +98,8 @@
 		onreplacecurrent,
 		onreplaceall,
 		onopensourcecontrol,
-		onselectview
+		onselectview,
+		review
 	}: {
 		view?: ActivityView;
 		files?: FileMeta[];
@@ -202,17 +204,20 @@
 		onopensourcecontrol?: () => void;
 		/** Change which view the panel shows (the header's tabs). */
 		onselectview?: (view: ActivityView) => void;
+		/** Host-owned comments view (web). Absent hides its tab. */
+		review?: Snippet;
 	} = $props();
 
 	// Views slide toward the tab you picked, so the panel reads as one strip you
 	// are moving along rather than three unrelated screens.
-	const ORDER: ActivityView[] = ["files", "search", "git"];
+	const ORDER: ActivityView[] = ["files", "search", "review", "git"];
 	const reduced = new MediaQuery("prefers-reduced-motion: reduce");
 	let dir = $state(1);
 	// Without a Git backend the Changes tab is hidden, so a persisted `git` view
 	// would strand the panel on an empty state with no tab to leave by.
 	$effect(() => {
 		if (view === "git" && !(git && gitRoot)) onselectview?.("files");
+		if (view === "review" && !review) onselectview?.("files");
 	});
 
 	// Deliberately the initial value: this only ever tracks the *previous* view so
@@ -276,6 +281,7 @@
 		hasNewFolder={Boolean(onnewfolder || onnewfolderin)}
 		hasDelete={Boolean(ondeletefile || ondeletefolder)}
 		gitReady={Boolean(git && gitRoot)}
+		reviewReady={Boolean(review)}
 		searchResultCount={searchTotal}
 		{onselectview}
 		{onreveal}
@@ -290,7 +296,9 @@
 		{#key view}
 			<div
 				data-panel-scroll
-				class="col-start-1 row-start-1 min-h-0 overflow-x-hidden overflow-y-auto px-1.5 pb-2 text-sm"
+				class="col-start-1 row-start-1 min-h-0 overflow-x-hidden px-1.5 pb-2 text-sm {view === 'review'
+					? 'flex flex-col overflow-y-hidden'
+					: 'overflow-y-auto'}"
 				in:fly={{ x: dir * shift, duration: enter, delay: leave, easing: cubicOut, opacity: 0 }}
 				out:fly={{ x: -dir * shift, duration: leave, easing: cubicOut, opacity: 0 }}
 			>
@@ -344,6 +352,8 @@
 						{onreplacecurrent}
 						{onreplaceall}
 					/>
+				{:else if view === 'review'}
+					{@render review?.()}
 				{:else if view === 'git'}
 					{#if git}
 						<GitPanel

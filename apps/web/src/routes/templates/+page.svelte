@@ -29,8 +29,8 @@
 </script>
 
 <Seo
-	title="LaTeX templates that compile offline · GlyphTeX"
-	description="Free LaTeX templates for theses, journal articles, CVs, letters, posters and slides. Each one compiles offline in GlyphTeX and credits its author."
+	title="LaTeX templates that compile offline · overleaf.prdai.dev"
+	description="Free LaTeX templates for theses, journal articles, CVs, letters, posters and slides. Each one compiles offline in overleaf.prdai.dev and credits its author."
 	canonical="/templates"
 />
 
@@ -40,7 +40,7 @@
 			badge={`${data.templates.length} templates`}
 			title="Start from a template"
 			accent="that already compiles."
-			lede="Theses, papers, CVs, letters, posters and slides. Some come from the Overleaf community gallery with their author's credit; the rest were written for GlyphTeX and are free to use. Every one compiled offline before it was listed."
+			lede="Theses, papers, CVs, letters, posters and slides. Some come from the Overleaf community gallery with their author's credit; the rest were written for overleaf.prdai.dev and are free to use. Every one compiled offline before it was listed."
 		/>
 	</RailRow>
 
@@ -52,7 +52,7 @@
 		id="credits"
 		number={2}
 		title="credit where it's due."
-		description={`${authors} community authors wrote ${sourced.length} of these, shared under licences that allow reuse. The rest were written for GlyphTeX and dedicated to the public domain.`}
+		description={`${authors} community authors wrote ${sourced.length} of these, shared under licences that allow reuse. The rest were written for overleaf.prdai.dev and dedicated to the public domain.`}
 		section="templates_credits"
 	>
 		<ul class="grid gap-x-10 sm:grid-cols-3">

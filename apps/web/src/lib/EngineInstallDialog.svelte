@@ -73,7 +73,7 @@
 						A newer compiler is available (about {totalMB} MB). It replaces the cached one; your
 						documents are not touched.
 					{:else}
-						GlyphTeX compiles LaTeX right in your browser with the same engine as the desktop app. It
+						overleaf.prdai.dev compiles LaTeX right in your browser with the same engine as the desktop app. It
 						downloads once (about {totalMB} MB) and stays cached on this device.
 					{/if}
 				</DialogDescription>

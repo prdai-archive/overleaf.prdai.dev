@@ -6,6 +6,8 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
 
+	import { reviewBridge } from '@glyphtex/ui/review';
+
 	import type { CodeEditorController, EditorLanguage } from './code-editor/controller.svelte';
 
 	/**
@@ -112,6 +114,10 @@
 	$effect(() => ctrl?.reconfigureReadonly(readonly));
 	$effect(() => ctrl?.resetHistoryIfDocChanged(docKey));
 	$effect(() => ctrl?.syncExternalValue(value));
+	// Inline review highlights: the host writes anchors into the shared bridge; the
+	// controller re-finds them against this document and paints them.
+	$effect(() => ctrl?.setReviewAnchors(reviewBridge.anchors));
+	$effect(() => ctrl?.setReviewDraft(reviewBridge.draft));
 
 	// --- Imperative API (accessed via bind:this from a toolbar, etc.) ---------
 	/** The controller loads asynchronously; until it does, every method below is

@@ -15,7 +15,7 @@
 		lines,
 		actionLabel,
 		actionUrl,
-		reason = "You got this email because of activity on your GlyphTeX account."
+		reason = "You got this email because of activity on your overleaf.prdai.dev account."
 	}: {
 		preview: string;
 		eyebrow: string;
@@ -30,13 +30,13 @@
 <EmailShell {preview} surface="card">
 	{#snippet cardFooter()}
 		<EmailFooter
-			lines={["GlyphTeX", "Local-first LaTeX editor"]}
+			lines={["Local-first LaTeX editor"]}
 			{reason}
-			brand="GlyphTeX"
+			brand="overleaf.prdai.dev"
 			layout="band"
 		/>
 	{/snippet}
-	<EmailHeader brand="GlyphTeX" />
+	<EmailHeader brand="overleaf.prdai.dev" />
 	<EmailHero {eyebrow} title={heading} text={lines[0]} tone="accent" />
 	{#each lines.slice(1) as line}
 		<EmailText>{line}</EmailText>

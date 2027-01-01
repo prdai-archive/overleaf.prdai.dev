@@ -20,6 +20,7 @@
 <div class="flex flex-col gap-6">
 	<TemplateFilterBar
 		{filter}
+		brandName="overleaf.prdai.dev"
 		anchors
 		class="sticky top-16 z-30 -mx-5 border-b border-dashed border-border bg-background/85 px-5 py-3 backdrop-blur-md sm:-mx-6 sm:px-6 lg:-mx-10 lg:px-10"
 	/>

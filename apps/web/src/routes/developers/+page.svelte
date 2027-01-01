@@ -88,7 +88,7 @@
 		},
 		{
 			q: "Is there a Rust library for parsing LaTeX logs?",
-			a: "glyphtex-tex-api parses TeX logs from any engine into diagnostics with severity, file, line and message, and defines the GlyphTeX engine's request and result types with serde."
+			a: "glyphtex-tex-api parses TeX logs from any engine into diagnostics with severity, file, line and message, and defines the engine's request and result types with serde."
 		}
 	];
 
@@ -118,8 +118,8 @@
 </script>
 
 <Seo
-	title="Compile LaTeX in JavaScript and Rust · GlyphTeX for developers"
-	description="Open source libraries behind GlyphTeX: glyphtex-engine compiles LaTeX to PDF in the browser or Node via WebAssembly, and glyphtex-tex-api parses TeX logs in Rust."
+	title="Compile LaTeX in JavaScript and Rust · overleaf.prdai.dev for developers"
+	description="Open source libraries behind overleaf.prdai.dev: glyphtex-engine compiles LaTeX to PDF in the browser or Node via WebAssembly, and glyphtex-tex-api parses TeX logs in Rust."
 	canonical="/developers"
 	{jsonld}
 />
@@ -130,7 +130,7 @@
 			badge="Open source · MIT · v{version}"
 			title="Compile LaTeX"
 			accent="in JavaScript and Rust."
-			lede="The engine behind GlyphTeX is two libraries you can use in your own projects: a WebAssembly TeX compiler for the browser and Node, and a Rust crate for TeX logs and the engine's types."
+			lede="The engine behind overleaf.prdai.dev is two libraries you can use in your own projects: a WebAssembly TeX compiler for the browser and Node, and a Rust crate for TeX logs and the engine's types."
 		>
 			{#snippet actions()}
 				<Button href={resolveAny("/developers/glyphtex-engine")} variant="dark">
@@ -218,7 +218,7 @@
 	<RailRow label="Source" section="developers_cta">
 		<BrandPanel
 			title="Built in the open."
-			body="Both libraries live in the GlyphTeX repository, with the editor that uses them. Issues and pull requests welcome."
+			body="Both libraries live in the same repository as the editor that uses them. Issues and pull requests welcome."
 		>
 			{#snippet icon()}
 				<IconCode aria-hidden="true" />

@@ -45,7 +45,7 @@
 		`${data.detail}. Load it with ${load} in the preamble.` +
 			(summary ? ` It adds ${summary}.` : "") +
 			(data.templates.length
-				? ` ${data.templates.length} GlyphTeX ${data.templates.length === 1 ? "template uses" : "templates use"} it, and each compiles offline.`
+				? ` ${data.templates.length} included ${data.templates.length === 1 ? "template uses" : "templates use"} it, and each compiles offline.`
 				: "")
 	);
 	const description = $derived(
@@ -54,10 +54,10 @@
 
 	const supportLine = $derived(
 		data.support?.kind === "core"
-			? "Built into GlyphTeX"
+			? "Built in"
 			: data.support?.kind === "pack"
 				? `In the ${data.support.packLabel} package set`
-				: `Not in GlyphTeX yet · requests usually ship in ${REQUEST_ETA}`
+				: `Not supported yet · requests usually ship in ${REQUEST_ETA}`
 	);
 
 	const numbers = $derived.by(() => {
@@ -176,7 +176,7 @@
 			id="templates"
 			number={numbers.templates}
 			title="templates that use it."
-			description="Each one loads {data.name} and compiles offline in GlyphTeX."
+			description="Each one loads {data.name} and compiles offline in overleaf.prdai.dev."
 			section="package_templates"
 		>
 			<ul class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-label="Templates using {data.name}">

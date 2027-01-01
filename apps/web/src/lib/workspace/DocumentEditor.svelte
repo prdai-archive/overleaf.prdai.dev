@@ -21,12 +21,22 @@
 	import { applyUpdate, watchForUpdate } from "$lib/app-update";
 	import { needsBiber } from "$lib/citations";
 	import { withOrgLibrary } from "$lib/cloud/library";
-	import { compileFiles, engineReady, installPacks, warmEngine } from "$lib/compile";
+	import {
+		compileFiles,
+		engineReady,
+		installPacks,
+		warmEngine,
+		type CompileOutcome
+	} from "$lib/compile";
 	import EngineInstallDialog from "$lib/EngineInstallDialog.svelte";
 	import EngineUpdateDialog from "$lib/EngineUpdateDialog.svelte";
 	import { engineUpdates } from "$lib/tex/update.svelte";
 	import { checkEngineUpdate } from "$lib/tex/update";
 	import MainFileDialog from "$lib/MainFileDialog.svelte";
+	import ReviewPanel from "$lib/review/ReviewPanel.svelte";
+	import { cloudSession } from "$lib/cloud/session.svelte";
+	import { reviewStore } from "$lib/review/store.svelte";
+	import SelectionToolbar from "$lib/review/SelectionToolbar.svelte";
 	import EditorLoading from "$lib/workspace/EditorLoading.svelte";
 	import EngineNotices from "$lib/EngineNotices.svelte";
 	import { onWorkingTreeChanged } from "$lib/git";
@@ -38,7 +48,7 @@
 		importZipFile,
 		type ImportResult
 	} from "$lib/storage/import";
-	import { CloudError } from "$lib/cloud/api";
+	import { cloud, CloudError } from "$lib/cloud/api";
 	import type { DocumentMeta, DocumentStore } from "$lib/documents/store";
 	import { createProject } from "$lib/storage/projects";
 	import { onboarding } from "$lib/workspace/onboarding.svelte";
@@ -198,9 +208,22 @@
 	// the Explorer's "main" badge and the compile entry agree.
 	function onReady(controller: WorkbenchController): void {
 		ctrl = controller;
+		reviewStore.reveal = () => controller.layout.selectView("review");
 		const entry = project?.entry;
 		const match = controller.files.files.find((f) => f.name === entry);
 		if (match) void controller.files.setMain(match.id, { silent: true });
+	}
+
+	function openReviewFile(path: string): void {
+		const controller = ctrl;
+		if (!controller) return;
+		const file = controller.files.files.find((f) => f.name === path);
+		if (!file) {
+			toast.info("That file is not in this project anymore.");
+			return;
+		}
+		if (controller.layout.docMode !== "latex") controller.layout.docMode = "latex";
+		controller.files.openFile(file.id);
 	}
 
 	// Asked once per project, before the first compile can build the wrong file.
@@ -340,7 +363,7 @@
 				files.map((f) => ({
 					name: f.path,
 					content: f.data
-						? "% Binary file: edited outside GlyphTeX, included as-is.\n"
+						? "% Binary file: edited outside the editor, included as-is.\n"
 						: (f.text ?? "")
 				}))
 			);
@@ -444,6 +467,28 @@
 		dragging = true;
 	}
 
+	const COMPILE_LOG_REPORT_MAX = 20 * 1024;
+
+	// Best-effort: the compile result already rendered locally, so a failed report
+	// must not interrupt the user; it is only logged.
+	function reportCompile(outcome: CompileOutcome): void {
+		if (!project?.remoteId) return;
+		if (project.role !== "owner" && project.role !== "editor") return;
+		void cloud.compile
+			.report(project.remoteId, {
+				status: outcome.pdf ? "success" : "error",
+				diagnostics: (outcome.diagnostics ?? []).map((d) => ({
+					severity: d.severity,
+					message: d.message,
+					file: d.file,
+					line: d.line
+				})),
+				missingPackages: (outcome.missingPacks ?? []).map((p) => p.id),
+				log: (outcome.log ?? "").slice(-COMPILE_LOG_REPORT_MAX)
+			})
+			.catch((error) => log.error("compile report failed to send", error));
+	}
+
 	async function runCompile(files: GlyphFile[], entry: string) {
 		const main = entry || project?.entry || "main.tex";
 		lastCompiled = { files, entry: main };
@@ -455,6 +500,7 @@
 		const startedAt = performance.now();
 		const mounted = await withOrgLibrary(toCompileFiles(files, binary), project?.orgId);
 		const outcome = await compileFiles(mounted, main, id);
+		reportCompile(outcome);
 		if (outcome.pdf) onboarding.markCompiled();
 		missingPacks = outcome.missingPacks ?? [];
 		unsupportedFiles = outcome.unsupportedFiles ?? [];
@@ -494,11 +540,17 @@
 </script>
 
 <svelte:head>
-	<title>{project ? `${project.name} · GlyphTeX` : 'GlyphTeX'}</title>
+	<title>{project ? `${project.name} · overleaf.prdai.dev` : 'overleaf.prdai.dev'}</title>
 </svelte:head>
 
 {#snippet headerActions()}
 	{#if project}{@render actions?.(project)}{/if}
+{/snippet}
+
+{#snippet reviewAside()}
+	{#if project}
+		<ReviewPanel document={project} onopenfile={openReviewFile} />
+	{/if}
 {/snippet}
 
 {#snippet notice(title: string, body: string, retry: boolean)}
@@ -539,7 +591,7 @@
 {:else if project && initialFiles}
 	<!-- svelte-ignore a11y_no_static_element_interactions -->
 	<div
-		class="flex h-dvh flex-col"
+		class="relative flex h-dvh flex-col overflow-clip"
 		ondragover={onDragOver}
 		ondragleave={() => (dragging = false)}
 		ondrop={onDrop}
@@ -585,9 +637,12 @@
 					compileFiles={ready ? runCompile : undefined}
 					statusNote={project.remoteId ? 'Engine: on-device · Linked to server' : 'Engine: on-device'}
 					headerActions={actions && project ? headerActions : undefined}
+					reviewPanel={project.remoteId && cloudSession.signedIn ? reviewAside : undefined}
 				/>
 			{/key}
 		</div>
+
+		<SelectionToolbar document={project} />
 
 		{#if dragging}
 			<div

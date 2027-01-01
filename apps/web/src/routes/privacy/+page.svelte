@@ -137,8 +137,8 @@
 </script>
 
 <Seo
-	title="Privacy · GlyphTeX"
-	description="What GlyphTeX collects on this website, and what it never collects."
+	title="Privacy · overleaf.prdai.dev"
+	description="What overleaf.prdai.dev collects on this website, and what it never collects."
 	canonical="/privacy"
 />
 
@@ -189,7 +189,7 @@
 				<section class="flex flex-col gap-4" aria-labelledby="accounts">
 					<h2 id="accounts" class={h2}>Accounts and cloud sync (optional)</h2>
 					<p>
-						The editor works without an account. If you sign in, the GlyphTeX server stores what
+						The editor works without an account. If you sign in, the server stores what
 						you choose to save: your name and email, the projects and files you upload or sync,
 						who you share them with, and for organizations an audit log. Sync is manual unless you
 						turn automatic sync on.

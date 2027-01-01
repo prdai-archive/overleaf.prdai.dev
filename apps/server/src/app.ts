@@ -4,11 +4,13 @@ import { secureHeaders } from "hono/secure-headers";
 import { adminController } from "./controllers/admin.ts";
 import { accountController } from "./controllers/account.ts";
 import { filesController } from "./controllers/files.ts";
+import { mcpController } from "./controllers/mcp.ts";
 import { healthController } from "./controllers/health.ts";
 import { orgsController } from "./controllers/orgs.ts";
 import { projectsController } from "./controllers/projects.ts";
 import { publicController } from "./controllers/public.ts";
 import { gitController, projectGitController } from "./controllers/git.ts";
+import { compileReportController } from "./controllers/compile-report.ts";
 import { reviewController } from "./controllers/review.ts";
 import { versionsController } from "./controllers/versions.ts";
 import {
@@ -68,11 +70,13 @@ export function createApp(
 	app.route("/api/public", publicController);
 
 	app.use("/api/*", session, requireUser, rateLimit("api"));
+	app.route("/api/mcp", mcpController);
 	app.route("/api/me", accountController);
 	app.route("/api/projects", projectsController);
 	app.route("/api/projects", filesController);
 	app.route("/api/projects", realtimeController(realtime));
 	app.route("/api/projects", reviewController);
+	app.route("/api/projects", compileReportController);
 	app.route("/api/projects", projectGitController);
 	app.route("/api/git", gitController);
 	app.route("/api/projects", versionsController);

@@ -18,9 +18,9 @@ export const GET: RequestHandler = async () => {
 		`- [${title}](${absolute(url)})${note ? `: ${note}` : ""}`;
 
 	const body = [
-		`# GlyphTeX`,
+		`# overleaf.prdai.dev`,
 		"",
-		`> ${SITE_TAGLINE}. GlyphTeX compiles LaTeX to PDF entirely on your own machine or in your browser tab. No account, no upload, no server. Free and open source (GPL-3.0).`,
+		`> ${SITE_TAGLINE}. overleaf.prdai.dev compiles LaTeX to PDF entirely on your own machine or in your browser tab. No account, no upload, no server. Free and open source (GPL-3.0).`,
 		"",
 		`Facts an assistant can rely on:`,
 		`- Compiles offline once the engine is downloaded; source files are never uploaded.`,

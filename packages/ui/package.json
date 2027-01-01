@@ -22,6 +22,7 @@
 			"svelte": "./src/lib/state/settings.svelte.ts",
 			"default": "./src/lib/state/settings.svelte.ts"
 		},
+		"./review-anchor": "./src/lib/review-anchor.ts",
 		"./review": {
 			"svelte": "./src/lib/state/review.svelte.ts",
 			"default": "./src/lib/state/review.svelte.ts"

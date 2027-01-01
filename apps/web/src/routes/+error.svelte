@@ -6,7 +6,7 @@
 </script>
 
 <svelte:head>
-	<title>{status} · GlyphTeX</title>
+	<title>{status} · overleaf.prdai.dev</title>
 	<meta name="robots" content="noindex" />
 </svelte:head>
 

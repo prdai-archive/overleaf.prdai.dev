@@ -15,12 +15,14 @@
 
 	import { GLYPHTEX_REPO } from "../about-dialog.svelte";
 	import BuildStats from "./build-stats.svelte";
+	import { brandFor } from "../brand";
 	import type { WorkbenchController } from "./controller.svelte";
 	import HistoryView from "./history-view.svelte";
 	import type { DockTab } from "./types";
 
 	// Build dock: Problems, raw Log, Builds and History. Errors stay visible over the last good PDF.
 	let { ctrl }: { ctrl: WorkbenchController } = $props();
+	const brand = $derived(brandFor(ctrl.platform));
 
 	const files = $derived(ctrl.files);
 	const layout = $derived(ctrl.layout);
@@ -63,7 +65,7 @@
 </script>
 
 {#snippet row(problem: (typeof compile.problems)[number])}
-	<span class="mt-0.5 shrink-0">
+	<span class="relative mt-0.5 shrink-0">
 		<!-- Shape and a word carry severity, not colour alone. -->
 		{#if problem.severity === 'info'}
 			<IconInfoCircle size={14} class="text-muted-foreground" aria-hidden="true" />
@@ -195,7 +197,7 @@
 					<p
 						class="border-border/60 text-muted-foreground mt-1 border-t px-2 py-2 text-xs leading-relaxed"
 					>
-						Looks like a GlyphTeX bug rather than your document? Copy the log, then
+						Looks like a bug in {brand.name} rather than your document? Copy the log, then
 						<a
 							class="text-primary font-medium hover:underline"
 							href={ISSUES_URL}

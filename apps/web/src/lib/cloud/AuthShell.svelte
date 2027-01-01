@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { resolve } from "$app/paths";
-	import { Logo } from "@glyphtex/ui/logo";
+	import SiteLogo from "$lib/SiteLogo.svelte";
 	import { IconDeviceLaptop, IconShieldLock, IconUsers } from "@tabler/icons-svelte";
 	import type { Snippet } from "svelte";
 
@@ -36,14 +36,14 @@
 </script>
 
 <svelte:head>
-	<title>{title} · GlyphTeX</title>
+	<title>{title} · overleaf.prdai.dev</title>
 	<meta name="robots" content="noindex" />
 </svelte:head>
 
 <main id="main" class="font-public bg-canvas grid min-h-dvh lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
 	<section class="flex min-h-dvh flex-col px-6 py-8 sm:px-10">
-		<a href={resolve('/workspace')} class="self-start" aria-label="GlyphTeX projects">
-			<Logo size={20} badge class="text-sm font-semibold" />
+		<a href={resolve('/workspace')} class="self-start" aria-label="overleaf.prdai.dev projects">
+			<SiteLogo size={20} class="text-sm font-semibold" />
 		</a>
 
 		<div class="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center gap-6 py-6">
@@ -60,13 +60,13 @@
 		<nav class="text-muted-foreground flex gap-4 text-xs" aria-label="Legal and help">
 			<a class="hover:text-foreground" href={resolve('/privacy')}>Privacy</a>
 			<a class="hover:text-foreground" href={resolve('/docs')}>Docs</a>
-			<a class="hover:text-foreground" href={resolve('/')}>glyphtex.com</a>
+			<a class="hover:text-foreground" href={resolve('/')}>overleaf.prdai.dev</a>
 		</nav>
 	</section>
 
 	<aside
 		class="bg-tint relative m-3 hidden overflow-hidden rounded-3xl lg:flex lg:flex-col lg:justify-end"
-		aria-label="About GlyphTeX"
+		aria-label="About overleaf.prdai.dev"
 	>
 		<DotField seed={17} cols={34} rows={30} class="absolute -top-6 -right-8 w-[34rem] max-w-none" />
 		<div class="relative flex flex-col gap-8 p-10 xl:p-14">

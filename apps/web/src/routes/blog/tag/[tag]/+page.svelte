@@ -10,7 +10,7 @@
 	let { data }: PageProps = $props();
 
 	const description = $derived(
-		`${data.posts.length} article${data.posts.length === 1 ? "" : "s"} on ${data.tag} in GlyphTeX: local-first LaTeX, compiled on your own machine.`
+		`${data.posts.length} article${data.posts.length === 1 ? "" : "s"} on ${data.tag} on overleaf.prdai.dev: local-first LaTeX, compiled on your own machine.`
 	);
 	const crumbLd = $derived(
 		serialise(

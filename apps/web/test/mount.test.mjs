@@ -1,7 +1,12 @@
 import { test, describe } from "node:test";
 import assert from "node:assert/strict";
 
-import { emptyMount, mountDocument, shadowsBundle } from "./.build/tex/mount.mjs";
+import {
+	dropProjectProbes,
+	emptyMount,
+	mountDocument,
+	shadowsBundle
+} from "./.build/tex/mount.mjs";
 
 /** Records what a real engine would be asked to do to its flat filesystem. */
 function fakeEngine(present = []) {
@@ -103,5 +108,13 @@ describe("shadowsBundle", () => {
 	test("is true when the outgoing document shadowed a bundle file", () => {
 		const state = { doc: "a", files: new Set(["main.tex", "article.cls"]) };
 		assert.equal(shadowsBundle(state, bundle, "b"), true);
+	});
+});
+
+describe("dropProjectProbes", () => {
+	test("ignores probes named after a project file, keeps real packages", () => {
+		const files = [{ name: "figures/chart.pdf" }, { name: "main.tex" }];
+		const unsupported = ["chart.sty", "chart.cls", "nowhere.sty"];
+		assert.deepEqual(dropProjectProbes(unsupported, files), ["nowhere.sty"]);
 	});
 });

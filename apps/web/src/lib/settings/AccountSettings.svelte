@@ -92,7 +92,7 @@
 			<EmptyMedia variant="icon"><IconCloudOff /></EmptyMedia>
 			<EmptyTitle>No server connected</EmptyTitle>
 			<EmptyDescription>
-				This GlyphTeX keeps everything in your browser, so there is no account to manage.
+				This site keeps everything in your browser, so there is no account to manage.
 			</EmptyDescription>
 		</EmptyHeader>
 	</Empty>

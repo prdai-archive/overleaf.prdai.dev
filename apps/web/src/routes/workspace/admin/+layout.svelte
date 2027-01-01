@@ -49,7 +49,7 @@
 			: page.url.pathname.startsWith(href);
 </script>
 
-<svelte:head><title>Admin · GlyphTeX</title></svelte:head>
+<svelte:head><title>Admin · overleaf.prdai.dev</title></svelte:head>
 
 {#if access === "checking"}
 	<div class="grid min-h-dvh place-items-center"><Spinner /></div>

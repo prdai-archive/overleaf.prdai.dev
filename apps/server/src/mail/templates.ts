@@ -6,27 +6,27 @@ const article = (role: string, a: string, b: string) => (role === a ? b : `a ${r
 export const mails = {
 	verifyEmail: (to: string, url: string): Mail => ({
 		to,
-		subject: "Verify your GlyphTeX email",
+		subject: "Verify your overleaf.prdai.dev email",
 		...renderEmail("verifyEmail", { url })
 	}),
 	resetPassword: (to: string, url: string): Mail => ({
 		to,
-		subject: "Reset your GlyphTeX password",
+		subject: "Reset your overleaf.prdai.dev password",
 		...renderEmail("resetPassword", { url })
 	}),
 	magicLink: (to: string, url: string): Mail => ({
 		to,
-		subject: "Your GlyphTeX sign-in link",
+		subject: "Your overleaf.prdai.dev sign-in link",
 		...renderEmail("magicLink", { url })
 	}),
 	deleteAccount: (to: string, url: string): Mail => ({
 		to,
-		subject: "Confirm GlyphTeX account deletion",
+		subject: "Confirm overleaf.prdai.dev account deletion",
 		...renderEmail("deleteAccount", { url })
 	}),
 	orgInvite: (to: string, inviter: string, orgName: string, role: string, url: string): Mail => ({
 		to,
-		subject: `${inviter} invited you to ${orgName} on GlyphTeX`,
+		subject: `${inviter} invited you to ${orgName} on overleaf.prdai.dev`,
 		...renderEmail("orgInvite", { url, inviter, orgName, role: article(role, "admin", "an admin") })
 	}),
 	invite: (to: string, inviter: string, projectName: string, role: string, url: string): Mail => ({

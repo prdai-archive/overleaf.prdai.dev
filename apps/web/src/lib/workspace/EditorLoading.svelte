@@ -2,7 +2,7 @@
 	import { resolve } from "$app/paths";
 	import { Button } from "@glyphtex/ui/button";
 	import { LoadingScreen } from "@glyphtex/ui/loading-screen";
-	import { Logo } from "@glyphtex/ui/logo";
+	import SiteLogo from "$lib/SiteLogo.svelte";
 	import { onMount } from "svelte";
 
 	let { onretry }: { onretry: () => void } = $props();
@@ -18,7 +18,7 @@
 </script>
 
 {#snippet logo()}
-	<Logo size="lg" />
+	<SiteLogo size={44} />
 {/snippet}
 
 {#snippet caption()}

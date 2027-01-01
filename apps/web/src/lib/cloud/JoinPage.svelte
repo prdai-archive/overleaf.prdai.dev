@@ -26,7 +26,7 @@
 	onMount(async () => {
 		if (!cloudEnabled) {
 			phase = "error";
-			error = "This GlyphTeX has no server configured, so it can't open shared projects.";
+			error = "This site has no server configured, so it can't open shared projects.";
 			return;
 		}
 		// The server already checked (and redirected signed-out visitors); only ask again when it couldn't.

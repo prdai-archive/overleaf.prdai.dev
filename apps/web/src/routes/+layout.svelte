@@ -46,7 +46,7 @@
 </script>
 
 <svelte:head>
-	<link rel="icon" href="/favicon.ico" />
+	<link rel="icon" type="image/svg+xml" href="/leaf.svg" />
 	<link
 		rel="alternate"
 		type="application/rss+xml"

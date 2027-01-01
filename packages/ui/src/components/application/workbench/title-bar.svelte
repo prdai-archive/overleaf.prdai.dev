@@ -23,6 +23,7 @@
 		IconSearch
 	} from "@tabler/icons-svelte";
 
+	import { brandFor } from "../brand";
 	import ExportMenu from "../export-menu.svelte";
 	import { shortcutLabel } from "../shortcuts";
 	import BranchMenu from "./branch-menu.svelte";
@@ -49,6 +50,7 @@
 	const files = $derived(ctrl.files);
 	const layout = $derived(ctrl.layout);
 	const compile = $derived(ctrl.compile);
+	const brand = $derived(brandFor(ctrl.platform));
 
 	let renaming = $state(false);
 	let draft = $state("");
@@ -92,7 +94,7 @@
 		class="text-muted-foreground hover:bg-muted hover:text-foreground flex h-8 shrink-0 items-center gap-1.5 rounded-md px-1.5 text-sm transition-colors"
 		aria-label={ctrl.backLabel ?? 'Home'}
 	>
-		<Logo text={false} size="sm" viewTransitionName="app-logo" />
+		<Logo text={false} size="sm" viewTransitionName="app-logo" name={brand.name} markSrc={brand.mark} />
 		<span class="hidden sm:inline">{ctrl.backLabel ?? 'Home'}</span>
 	</a>
 	<span class="hidden sm:inline">{@render slash()}</span>

@@ -12,11 +12,11 @@ export const TEMPLATES: Record<string, TemplateCopy> = {
 		preview: "Confirm your email to finish signing up.",
 		eyebrow: "Verify email",
 		heading: "Confirm your email",
-		lines: ["Confirm this address to finish signing up for GlyphTeX."],
+		lines: ["Confirm this address to finish signing up for overleaf.prdai.dev."],
 		action: "Verify email"
 	},
 	resetPassword: {
-		preview: "Choose a new GlyphTeX password.",
+		preview: "Choose a new overleaf.prdai.dev password.",
 		eyebrow: "Password reset",
 		heading: "Reset your password",
 		lines: [
@@ -26,14 +26,14 @@ export const TEMPLATES: Record<string, TemplateCopy> = {
 		action: "Reset password"
 	},
 	magicLink: {
-		preview: "Your GlyphTeX sign-in link.",
+		preview: "Your overleaf.prdai.dev sign-in link.",
 		eyebrow: "Sign in",
 		heading: "Your sign-in link",
 		lines: ["This link signs you in and expires soon. It works once."],
 		action: "Sign in"
 	},
 	deleteAccount: {
-		preview: "Confirm deleting your GlyphTeX account.",
+		preview: "Confirm deleting your overleaf.prdai.dev account.",
 		eyebrow: "Account deletion",
 		heading: "Confirm account deletion",
 		lines: [

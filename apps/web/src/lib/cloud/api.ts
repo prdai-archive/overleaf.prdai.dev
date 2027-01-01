@@ -5,6 +5,8 @@ import type {
 	AdminOverview,
 	AdminSignupDay,
 	AuditPage,
+	CompileReport,
+	CompileReportInput,
 	Feature,
 	MemberFeatures,
 	OrgLibrary,
@@ -38,6 +40,8 @@ export type {
 	AdminOverview,
 	AdminSignupDay,
 	AuditPage,
+	CompileReport,
+	CompileReportInput,
 	Feature,
 	MemberFeatures,
 	OrgLibrary,
@@ -130,7 +134,7 @@ export interface GitLink {
 	lastSyncedAt: string | null;
 }
 
-const OFFLINE = "Can't reach the GlyphTeX server. Check your connection and try again.";
+const OFFLINE = "Can't reach the server. Check your connection and try again.";
 
 const $fetch = createFetch({
 	baseURL: `${SERVER_URL}/api`,
@@ -336,6 +340,14 @@ export const cloud = {
 			}),
 		withdraw: (id: string, suggestionId: string) =>
 			done(`${p(id)}/suggestions/${encodeURIComponent(suggestionId)}`, { method: "DELETE" })
+	},
+	compile: {
+		/** Record the browser's last compile of a cloud project (writers only). */
+		report: (id: string, input: CompileReportInput) =>
+			json<{ report: CompileReport }>(`${p(id)}/compile-report`, {
+				method: "POST",
+				body: input
+			})
 	},
 	versions: {
 		list: async (id: string) =>

@@ -22,7 +22,7 @@
 </script>
 
 <Seo
-	title="Fix a LaTeX error · GlyphTeX"
+	title="Fix a LaTeX error · overleaf.prdai.dev"
 	description="Search plain-language fixes for common LaTeX errors: undefined control sequences, missing $ inserted, files not found, bibliographies that will not build."
 	canonical="/errors"
 />

@@ -8,7 +8,7 @@
 	import { Button } from "@glyphtex/ui/button";
 	import { IconArrowRight, IconMail, IconSchool } from "@tabler/icons-svelte";
 
-	const mailto = `${CONTACT_EMAIL}?subject=${encodeURIComponent("GlyphTeX for our university")}`;
+	const mailto = `${CONTACT_EMAIL}?subject=${encodeURIComponent("overleaf.prdai.dev for our university")}`;
 
 	type Group = {
 		id: string;
@@ -170,7 +170,7 @@
 </script>
 
 <Seo
-	title="GlyphTeX for universities: SSO, SCIM and an audit log, self-hosted"
+	title="overleaf.prdai.dev for universities: SSO, SCIM and an audit log, self-hosted"
 	description="An open source LaTeX editor for departments and labs. SAML and OIDC single sign-on, SCIM provisioning, roles, sharing policy and an exportable audit log, on your own infrastructure."
 	canonical="/for/universities"
 	{jsonld}
@@ -284,7 +284,7 @@
 					<IconMail />
 					Contact us
 				</Button>
-				<Button href={resolve('/compare/overleaf')} variant="outline">GlyphTeX vs Overleaf</Button>
+				<Button href={resolve('/compare/overleaf')} variant="outline">overleaf.prdai.dev vs Overleaf</Button>
 			{/snippet}
 		</BrandPanel>
 	</RailRow>

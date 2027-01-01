@@ -11,7 +11,7 @@
 	import { repoStars } from "$lib/stars.svelte";
 	import { Button } from "@glyphtex/ui/button";
 	import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@glyphtex/ui/collapsible";
-	import { Logo } from "@glyphtex/ui/logo";
+	import SiteLogo from "$lib/SiteLogo.svelte";
 	import {
 		NavigationMenu,
 		NavigationMenuContent,
@@ -55,7 +55,7 @@
 		onclick={() => track('outbound_clicked', { destination: 'github', location })}
 	>
 		<IconBrandGithub aria-hidden="true" />
-		<span class="sr-only">GlyphTeX on GitHub</span>
+		<span class="sr-only">Source code on GitHub</span>
 		{#if stars !== null}
 			<span class="font-mono tabular-nums">{format.format(stars)}<span class="sr-only"> stars</span></span>
 		{/if}
@@ -70,9 +70,9 @@
 			<a
 				href={home}
 				class="-m-1.5 flex shrink-0 items-center rounded-md p-1.5 outline-none focus-visible:ring-2 focus-visible:ring-ring"
-				aria-label="GlyphTeX home"
+				aria-label="overleaf.prdai.dev home"
 			>
-				<Logo size={24} badge text={true} class="text-base" />
+				<SiteLogo size={24} class="text-base" />
 			</a>
 
 			<div class="hidden justify-self-center lg:block">
@@ -189,7 +189,7 @@
 	<SheetContent side="right" class="font-public flex w-[min(20rem,85vw)] flex-col gap-0 p-0">
 		<SheetHeader class="border-b border-dashed border-border px-5 py-4">
 			<SheetTitle>
-				<Logo size={22} badge text={true} class="text-base" />
+				<SiteLogo size={22} class="text-base" />
 			</SheetTitle>
 			<SheetClose class="-mr-2" />
 		</SheetHeader>

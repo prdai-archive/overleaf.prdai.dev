@@ -75,6 +75,25 @@ export interface ImportResult {
 	skipped: string[];
 }
 
+export interface CompileDiagnostic {
+	severity: "error" | "warning" | "info";
+	message: string;
+	file: string | null;
+	line: number | null;
+}
+
+/** What the browser reports after a compile; `reportedAt` is stamped by the server. */
+export interface CompileReportInput {
+	status: "success" | "error";
+	diagnostics: CompileDiagnostic[];
+	missingPackages: string[];
+	log: string;
+}
+
+export interface CompileReport extends CompileReportInput {
+	reportedAt: string;
+}
+
 export interface PublicConfig {
 	providers: ("google" | "github" | "gitlab" | "orcid")[];
 	/** True only when the server can send mail. */

@@ -7,20 +7,22 @@
 
 	let {
 		filter,
+		brandName = "GlyphTeX",
 		anchors = false,
 		class: className
 	}: {
 		filter: TemplateFilter;
+		brandName?: string;
 		/** Gives each category chip its id, so `#category` links land on (and select) it. */
 		anchors?: boolean;
 		class?: string;
 	} = $props();
 
-	const sources: { id: TemplateSource; label: string }[] = [
+	const sources: { id: TemplateSource; label: string }[] = $derived([
 		{ id: "all", label: "All" },
-		{ id: "glyphtex", label: "GlyphTeX" },
+		{ id: "glyphtex", label: brandName },
 		{ id: "overleaf", label: "Community" }
-	];
+	]);
 
 	// Same pill as the workspace's project filters: hairline when idle, muted fill when on.
 	const pill = (on: boolean) =>
