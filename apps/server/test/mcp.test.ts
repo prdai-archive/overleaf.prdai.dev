@@ -50,6 +50,7 @@ test("MCP advertises document and review tools and requires a version for writes
 			"list_comments",
 			"create_comment",
 			"create_suggestion",
+			"get_compile_report",
 			"create_version"
 		]) {
 			assert.ok(

@@ -9,57 +9,46 @@
 	import { type ReviewSuggestion, cloud } from "$lib/cloud/api";
 	import { cloudSession } from "$lib/cloud/session.svelte";
 	import type { DocumentMeta } from "$lib/documents/store";
-	import { log } from "$lib/log";
 	import { locate } from "./anchor";
+	import { reviewStore } from "./store.svelte";
 
-	let { document }: { document: DocumentMeta } = $props();
+	let { document, revealId = $bindable("") }: { document: DocumentMeta; revealId?: string } =
+		$props();
 
 	const remoteId = $derived(document.remoteId ?? "");
 	const canSuggest = $derived(document.role !== "viewer");
 	const canDecide = $derived(document.role === "owner" || document.role === "editor");
 	const me = $derived(cloudSession.user?.id);
 
-	let items = $state<ReviewSuggestion[]>([]);
-	let loading = $state(true);
-	let failed = $state(false);
+	const items = $derived(reviewStore.suggestions);
+	const loading = $derived(reviewStore.loading);
+	const failed = $derived(reviewStore.failed);
+
 	let replacement = $state("");
 	let busy = $state(false);
-
-	async function load() {
-		const path = reviewBridge.path;
-		if (!remoteId || !path) {
-			items = [];
-			loading = false;
-			return;
-		}
-		try {
-			items = await cloud.review.suggestions(remoteId, path);
-			failed = false;
-		} catch (error) {
-			log.error("suggestions failed to load", error);
-			failed = true;
-		} finally {
-			loading = false;
-		}
-	}
-
-	$effect(() => {
-		reviewBridge.path;
-		loading = true;
-		void load();
-	});
 
 	async function run(task: () => Promise<unknown>, failure: string) {
 		busy = true;
 		try {
 			await task();
-			await load();
+			reviewStore.reload();
 		} catch (error) {
 			toast.error(error instanceof Error ? error.message : failure);
 		} finally {
 			busy = false;
 		}
 	}
+
+	// Reveal a suggestion after a click on its editor highlight; re-runs once the list loads.
+	$effect(() => {
+		const id = revealId;
+		if (!id) return;
+		void items;
+		const el = globalThis.document.getElementById(`suggestion-${id}`);
+		if (!el) return;
+		el.scrollIntoView({ block: "center" });
+		revealId = "";
+	});
 
 	/** Reads the selection at click time: the panel can sit open while the selection moves. */
 	function propose() {
@@ -114,13 +103,16 @@
 		</div>
 	{:else if failed}
 		<p class="text-destructive-strong text-sm" role="alert">Could not load suggestions.</p>
-		<Button variant="outline" size="sm" class="self-start" onclick={load}>Try again</Button>
+		<Button variant="outline" size="sm" class="self-start" onclick={() => reviewStore.reload()}>Try again</Button>
 	{:else}
 		{#if items.length === 0}
 			<p class="text-muted-foreground text-sm">No pending suggestions on {reviewBridge.path}.</p>
 		{/if}
 		{#each items as s (s.id)}
-			<article class="border-border bg-background flex flex-col gap-2 rounded-xl border p-3">
+			<article
+				id={`suggestion-${s.id}`}
+				class="border-border bg-background flex flex-col gap-2 rounded-xl border p-3"
+			>
 				<p class="text-muted-foreground text-xs">{s.authorName} suggests</p>
 				<p class="bg-destructive/10 text-foreground rounded-md px-2 py-1 font-mono text-xs whitespace-pre-wrap line-through">{s.quote}</p>
 				<p class="bg-primary/10 text-foreground rounded-md px-2 py-1 font-mono text-xs whitespace-pre-wrap">{s.replacement || "(delete)"}</p>

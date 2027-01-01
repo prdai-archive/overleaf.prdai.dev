@@ -8,12 +8,14 @@
 		DropdownMenuTrigger
 	} from "@glyphtex/ui/dropdown-menu";
 	import { live } from "@glyphtex/ui/live";
+	import { reviewBridge } from "@glyphtex/ui/review";
 	import { toast } from "@glyphtex/ui/sonner";
 	import { IconChevronDown, IconMessage, IconUsers } from "@tabler/icons-svelte";
 	import { onMount } from "svelte";
 
 	import type { DocumentMeta } from "$lib/documents/store";
 	import ReviewPanel from "$lib/review/ReviewPanel.svelte";
+	import { reviewStore } from "$lib/review/store.svelte";
 	import { LiveControl } from "./live-control.svelte";
 
 	// One entry for everything collaborative, so the title bar keeps a single Share button beside it.
@@ -22,8 +24,26 @@
 	// svelte-ignore state_referenced_locally
 	const liveControl = new LiveControl(() => document);
 	let reviewOpen = $state(false);
+	let reviewTab = $state("comments");
+	let revealId = $state("");
 
 	onMount(() => liveControl.loadInfo());
+
+	// Inline review highlights work whether or not the panel is open: load the open
+	// file's comments/suggestions, hand their anchors to the editor, and answer clicks.
+	$effect(() => {
+		reviewStore.sync(document.remoteId ?? "", reviewBridge.path);
+		reviewBridge.anchors = reviewStore.anchors;
+		reviewBridge.open = (kind, id) => {
+			reviewOpen = true;
+			reviewTab = kind === "comment" ? "comments" : "suggestions";
+			revealId = id;
+		};
+		return () => {
+			reviewBridge.open = undefined;
+			reviewBridge.anchors = [];
+		};
+	});
 
 	$effect(() => {
 		const reason = liveControl.endReason();
@@ -77,5 +97,5 @@
 			</DropdownMenuCheckboxItem>
 		</DropdownMenuContent>
 	</DropdownMenu>
-	<ReviewPanel {document} bind:open={reviewOpen} />
+	<ReviewPanel {document} bind:open={reviewOpen} bind:tab={reviewTab} bind:revealId />
 {/if}

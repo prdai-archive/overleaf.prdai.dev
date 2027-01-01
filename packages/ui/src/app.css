@@ -491,6 +491,35 @@
 	border-radius: 2px;
 }
 
+/* Inline review highlights: comments read blue, suggestions amber. Tokens only, so both
+   light and dark keep their contrast; the underline marks the range without hiding ink. */
+.cm-review-comment {
+	background-color: color-mix(in oklab, var(--info) 18%, transparent);
+	box-shadow: inset 0 -2px 0 0 color-mix(in oklab, var(--info) 55%, transparent);
+	border-radius: 2px;
+}
+
+.cm-review-suggestion {
+	background-color: color-mix(in oklab, var(--warning) 22%, transparent);
+	box-shadow: inset 0 -2px 0 0 color-mix(in oklab, var(--warning) 55%, transparent);
+	border-radius: 2px;
+}
+
+/* Hover tooltip showing a suggestion's proposed replacement. */
+.cm-review-replacement {
+	max-width: 24em;
+	padding: 4px 8px;
+	font-family: var(--font-mono);
+	font-size: 12px;
+	white-space: pre-wrap;
+	word-break: break-word;
+	background-color: var(--popover);
+	color: var(--popover-foreground);
+	border: 1px solid var(--border);
+	border-radius: 6px;
+	box-shadow: var(--overlay-shadow);
+}
+
 @media (prefers-reduced-motion: reduce) {
 	html {
 		scroll-behavior: auto;

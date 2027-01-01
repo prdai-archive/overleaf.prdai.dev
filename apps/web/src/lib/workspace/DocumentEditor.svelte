@@ -21,7 +21,13 @@
 	import { applyUpdate, watchForUpdate } from "$lib/app-update";
 	import { needsBiber } from "$lib/citations";
 	import { withOrgLibrary } from "$lib/cloud/library";
-	import { compileFiles, engineReady, installPacks, warmEngine } from "$lib/compile";
+	import {
+		compileFiles,
+		engineReady,
+		installPacks,
+		warmEngine,
+		type CompileOutcome
+	} from "$lib/compile";
 	import EngineInstallDialog from "$lib/EngineInstallDialog.svelte";
 	import EngineUpdateDialog from "$lib/EngineUpdateDialog.svelte";
 	import { engineUpdates } from "$lib/tex/update.svelte";
@@ -38,7 +44,7 @@
 		importZipFile,
 		type ImportResult
 	} from "$lib/storage/import";
-	import { CloudError } from "$lib/cloud/api";
+	import { cloud, CloudError } from "$lib/cloud/api";
 	import type { DocumentMeta, DocumentStore } from "$lib/documents/store";
 	import { createProject } from "$lib/storage/projects";
 	import { onboarding } from "$lib/workspace/onboarding.svelte";
@@ -444,6 +450,28 @@
 		dragging = true;
 	}
 
+	const COMPILE_LOG_REPORT_MAX = 20 * 1024;
+
+	// Best-effort: the compile result already rendered locally, so a failed report
+	// must not interrupt the user; it is only logged.
+	function reportCompile(outcome: CompileOutcome): void {
+		if (!project?.remoteId) return;
+		if (project.role !== "owner" && project.role !== "editor") return;
+		void cloud.compile
+			.report(project.remoteId, {
+				status: outcome.pdf ? "success" : "error",
+				diagnostics: (outcome.diagnostics ?? []).map((d) => ({
+					severity: d.severity,
+					message: d.message,
+					file: d.file,
+					line: d.line
+				})),
+				missingPackages: (outcome.missingPacks ?? []).map((p) => p.id),
+				log: (outcome.log ?? "").slice(-COMPILE_LOG_REPORT_MAX)
+			})
+			.catch((error) => log.error("compile report failed to send", error));
+	}
+
 	async function runCompile(files: GlyphFile[], entry: string) {
 		const main = entry || project?.entry || "main.tex";
 		lastCompiled = { files, entry: main };
@@ -455,6 +483,7 @@
 		const startedAt = performance.now();
 		const mounted = await withOrgLibrary(toCompileFiles(files, binary), project?.orgId);
 		const outcome = await compileFiles(mounted, main, id);
+		reportCompile(outcome);
 		if (outcome.pdf) onboarding.markCompiled();
 		missingPacks = outcome.missingPacks ?? [];
 		unsupportedFiles = outcome.unsupportedFiles ?? [];

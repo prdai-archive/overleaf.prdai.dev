@@ -16,9 +16,14 @@
 	import SuggestionsTab from "./SuggestionsTab.svelte";
 	import VersionsTab from "./VersionsTab.svelte";
 
-	// No trigger of its own: the Collaborate menu opens it.
-	let { document, open = $bindable(false) }: { document: DocumentMeta; open?: boolean } = $props();
-	let tab = $state("comments");
+	// No trigger of its own: the Collaborate menu opens it. `tab` and `revealId` are
+	// lifted so a click on an editor highlight can open the matching tab, item visible.
+	let {
+		document,
+		open = $bindable(false),
+		tab = $bindable("comments"),
+		revealId = $bindable("")
+	}: { document: DocumentMeta; open?: boolean; tab?: string; revealId?: string } = $props();
 	const available = $derived(Boolean(document.remoteId) && cloudSession.signedIn);
 </script>
 
@@ -40,8 +45,8 @@
 					<TabsTrigger value="git" class="flex-1">Git</TabsTrigger>
 				</TabsList>
 				<div class="min-h-0 flex-1 overflow-y-auto pr-1">
-					<TabsContent value="comments"><CommentsTab {document} /></TabsContent>
-					<TabsContent value="suggestions"><SuggestionsTab {document} /></TabsContent>
+					<TabsContent value="comments"><CommentsTab {document} bind:revealId /></TabsContent>
+					<TabsContent value="suggestions"><SuggestionsTab {document} bind:revealId /></TabsContent>
 					<TabsContent value="versions"><VersionsTab {document} /></TabsContent>
 					<TabsContent value="git"><GitTab {document} /></TabsContent>
 				</div>

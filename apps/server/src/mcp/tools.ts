@@ -4,6 +4,7 @@ import type { Deps } from "../context.ts";
 import { errors } from "../lib/errors.ts";
 import { isTextPath, normalizePath } from "../lib/paths.ts";
 import { fileRepository } from "../repositories/files.ts";
+import { compileReportService } from "../services/compile-report.ts";
 import { fileMeta, fileService } from "../services/files.ts";
 import { projectService } from "../services/projects.ts";
 import { projectTool, result } from "./project-tool.ts";
@@ -19,9 +20,18 @@ export function registerTools(server: McpServer, deps: Deps, userId: string) {
 	const projects = projectService(deps);
 	const files = fileRepository(deps.db);
 	const service = fileService(deps);
+	const compileReports = compileReportService(deps);
 	const context = [server, deps, userId] as const;
 	registerProjectTools(...context);
 	registerReviewTools(...context);
+	projectTool(
+		...context,
+		"get_compile_report",
+		"Return the last browser compile of a project: status, diagnostics, missing packages and a truncated log, with the time it was recorded.",
+		"project:read",
+		{},
+		async (access) => ({ report: await compileReports.read(access) })
+	);
 	server.registerTool(
 		"list_projects",
 		{
